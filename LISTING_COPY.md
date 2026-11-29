@@ -16,7 +16,7 @@ Used as the ChatGPT short description (shown as the subtitle).
 
 Find prospects, research them, and run email and LinkedIn outreach in your Oneprofile workspace.
 
-Used for the Claude, Cursor and ChatGPT `description` fields, the Cursor marketplace entry and the Registry.
+Used for the Cursor and ChatGPT `description` fields, the Cursor marketplace entry and the Registry. Claude's `description` is the email-only variant: "Find prospects, research them, and run email outreach in your Oneprofile workspace."
 
 ## Short description for Microsoft (68 characters, fits the manifest's 80)
 
@@ -29,7 +29,7 @@ Replace `[App]` with Claude, ChatGPT, Copilot or Cursor's agent, and `[package]`
 > Oneprofile is a go-to-market workspace: you build lists of companies and people, fill them in with researched facts, and write to the ones worth writing to, by email and LinkedIn. This [package] lets [App] do that work in your Oneprofile workspace from a conversation.
 >
 > What you can ask for:
-> - Set up your first sequence from your company website: Oneprofile suggests who to reach, finds up to 100 people, writes to as many as your credits cover, and starts sending once you connect your Google account.
+> - Set up your first sequence from your company website: Oneprofile suggests who to reach, finds up to 100 people, writes to as many as your credits cover, and starts sending once you connect your Google or Outlook mailbox.
 > - Find people or companies by title, seniority, industry, size, location, technology or funding, or find companies that look like your best customers. Most searches are counted for free before anything is saved.
 > - Save the matches to a table, or bring in a pasted list, a file or records from a connected CRM such as HubSpot, Salesforce, Pipedrive or Attio, and send results back to your CRM or out as CSV.
 > - Fill in work emails, phone numbers and company details, or research each row with AI: fit against your ideal customer, company and person research, and personalized openers.
@@ -39,11 +39,11 @@ Replace `[App]` with Claude, ChatGPT, Copilot or Cursor's agent, and `[package]`
 >
 > How it works: [App] acts as you, in the one Oneprofile workspace you pick when you sign in, with the everyday tools of the AI Assistant inside Oneprofile. Each tool does one job and says whether it only looks things up, changes your workspace, or can send to people or remove something, so you can approve each one on its own. Actions that spend your workspace's Oneprofile credits say the price they ran at, and Oneprofile asks [App] to tell you the price and wait for your go-ahead before spending.
 >
-> Requirements: You need a Oneprofile account. A read-only connection can look things up; making changes spends your workspace's credits, and every new workspace starts with the free plan's 200 a month. Email sends from a connected Google Workspace mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
+> Requirements: You need a Oneprofile account. A read-only connection can look things up; making changes spends your workspace's credits, and every new workspace starts with the free plan's 200 a month. Email sends from a connected Google Workspace or Microsoft 365 (Outlook) mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
 
-ChatGPT variant: OpenAI's metadata check asks listings to leave out pricing and plan offers. In the ChatGPT copy, the first bullet ends "Most searches are counted before anything is saved.", the reporting bullet ends "including replies, positive replies and bounces.", the credits sentence at the end of "How it works" is left out, capability 8 reads "Report on outreach results", and the requirements paragraph reads:
+ChatGPT variant: OpenAI's metadata check asks listings to leave out pricing and plan offers. In the ChatGPT copy, the search bullet (the second) ends "Most searches are counted before anything is saved.", the reporting bullet ends "including replies, positive replies and bounces.", the credits sentence at the end of "How it works" is left out, capability 8 reads "Report on outreach results", and the requirements paragraph reads:
 
-> Requirements: You need a Oneprofile account. When you connect, choose read only to let ChatGPT look things up without changing anything, or read and write. Email sends from a connected Google Workspace mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
+> Requirements: You need a Oneprofile account. When you connect, choose read only to let ChatGPT look things up without changing anything, or read and write. Email sends from a connected Google Workspace or Microsoft 365 (Outlook) mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
 
 Claude variant (2026-11-24): Claude's directory refuses acting on LinkedIn through a person's browser session, so Claude connections build and launch email steps only. In Claude's copy (README, plugin.json, skills via `shared/build.py`), sequences are email sequences, and the README carries "Where contact data comes from" (sources, legal basis, removal address), which the directory requires.
 
@@ -98,6 +98,8 @@ Connector description (`agentConnectors[0].description`):
 > Oneprofile's MCP server: lead search, enrichment and AI research, tables, email and LinkedIn sequences, the reply inbox and outreach reporting, acting as the signed-in person in the one Oneprofile workspace they pick. Each tool does one job and says whether it only reads, changes the workspace, or can send or remove something.
 
 `microsoft/mcptools.json` is the server's `tools/list` answer for a read and write connection. Refresh it whenever the server's tools change.
+
+The manifest's long description (`description.full`) is the long description above with Copilot and connector, word for word.
 
 ## Keywords
 

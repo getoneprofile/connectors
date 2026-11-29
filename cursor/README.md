@@ -19,21 +19,21 @@ It bundles two things:
 | `triage-replies` | Work through replies in the inbox: read, label, draft answers and send the ones you approve |
 | `outreach-review` | Get a plain summary of how your sequences, replies, tables and credits are doing |
 
-You don't need to name a skill. Ask in your own words, such as "find heads of RevOps at Series B fintech companies in London", "find work emails for the people in my newest table" or "what replies came in this week, and who is interested?", and the agent picks the skill that fits. You can also call one directly, such as `/find-leads`.
+You don't need to name a skill. Ask in your own words, such as "set up my first sequence from my website", "find heads of RevOps at Series B fintech companies in London", "find work emails for the people in my newest table" or "what replies came in this week, and who is interested?", and the agent picks the skill that fits. You can also call one directly, such as `/find-leads`.
 
 ## Set up
 
 1. Install **Oneprofile** from the Cursor Marketplace: open **Customize**, search for Oneprofile and click **Install**.
 2. Cursor asks you to sign in to Oneprofile the first time the server connects. Sign in from the browser tab it opens.
-3. Pick the workspace Cursor should work in, and choose **Read and write** or **Read only**. Read only lets the agent look things up and never change them. Making changes spends your workspace's Oneprofile credits, and every new workspace starts with the free plan's.
+3. Pick the workspace Cursor should work in, and choose **Read and write** or **Read only**. Read only lets the agent look things up and never change them. Making changes spends your workspace's Oneprofile credits, and every new workspace starts with the free plan's 200 credits a month.
 
-Email steps send from a Google Workspace mailbox connected in Oneprofile, and LinkedIn steps run in your browser through the Oneprofile extension.
+Email steps send from a Google Workspace or Microsoft 365 (Outlook) mailbox connected in Oneprofile, and LinkedIn steps run in your browser through the Oneprofile extension.
 
 There is no API key or client ID to configure. You need a Oneprofile account. Sign up at [getoneprofile.ai](https://www.getoneprofile.ai). Setup details for each app are in the [AI apps guide](https://docs.getoneprofile.ai/integrations/ai-apps).
 
 ## What it costs
 
-Searching, counting search matches and reading your workspace are free. Creating a table from a search, running enrichment or research columns, and launching sequences spend Oneprofile credits from your workspace balance. The skills tell the agent to say what a step will cost before it spends, and every priced change it makes comes back with the price it ran at. Most lookups that find nothing are not charged.
+Searching, counting search matches and reading your workspace are free. Creating a table from a search, running enrichment or research columns, and launching sequences spend Oneprofile credits from your workspace balance. The skills tell the agent to say what a step will cost before it spends, and every priced change it makes comes back with the price it ran at.
 
 ## Safety and approvals
 

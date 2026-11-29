@@ -7,7 +7,7 @@ Oneprofile is a go-to-market workspace: you build lists of companies and people,
 ## Prerequisites
 
 - A Oneprofile account. Sign up at [getoneprofile.ai](https://www.getoneprofile.ai).
-- To send email, a Google Workspace mailbox connected in Oneprofile. Microsoft 365 / Outlook mailboxes are not supported yet.
+- To send email, a Google Workspace or Microsoft 365 (Outlook) mailbox connected in Oneprofile.
 - For LinkedIn steps, the Oneprofile browser extension, signed in to the sender's own LinkedIn account.
 
 ## Supported operations
@@ -71,7 +71,7 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `create_table_from_connected_tool` | Create a table from a connected tool |
 | `add_export_column` | Add an export column |
 | `draft_reply` | Draft a reply |
-| `approve_first_sequence_emails` | Mark the first emails as good to send |
+| `approve_first_sequence_emails` | Looks good: the first emails |
 | `show_first_sequence_steps` | Write every step |
 
 ### Can send, remove or overwrite
@@ -107,6 +107,7 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `set_first_sequence_sender` | Sign the first sequence's emails |
 | `edit_first_sequence_email` | Edit a first email |
 | `give_first_sequence_feedback` | Give feedback on the first emails |
+| `start_first_sequence_sending` | Start the first sequence sending |
 
 ## Obtaining credentials
 
@@ -116,13 +117,13 @@ Sign-in is OAuth 2.1, using the authorization code flow with PKCE. When you conn
 
 1. Add the Oneprofile connector to your agent, or turn it on where your organization makes it available.
 2. Sign in when asked, pick a workspace and choose the access to give.
-3. Ask in your own words, such as "find heads of RevOps at Series B fintech companies in London", "find work emails for the people in my newest table" or "what replies came in this week, and who is interested?".
+3. Ask in your own words, such as "set up my first sequence from my website", "find heads of RevOps at Series B fintech companies in London", "find work emails for the people in my newest table" or "what replies came in this week, and who is interested?".
 
 Searching, counting search matches and reading your workspace are free. Creating a table from a search, running enrichment or research columns, and launching sequences spend Oneprofile credits from your workspace balance.
 
 ## Known issues and limitations
 
-- Email sends only from a Google Workspace mailbox connected in Oneprofile. Microsoft 365 / Outlook mailboxes are not supported yet.
+- Email sends from a Google Workspace or Microsoft 365 (Outlook) mailbox connected in Oneprofile.
 - LinkedIn steps run in the sender's own browser through the Oneprofile extension.
 - A connection works in one workspace. To work in another, connect again and pick it.
 - A connection that goes unused for 30 days signs out, and you sign in again.
@@ -135,7 +136,7 @@ Searching, counting search matches and reading your workspace are free. Creating
 
 ### What does it cost?
 
-The connector is free. Actions that spend credits use the credits your Oneprofile workspace already holds, and every priced change comes back with the price it ran at. Most lookups that find nothing are not charged.
+The connector is free. Actions that spend credits use the credits your Oneprofile workspace already holds, and every priced change comes back with the price it ran at.
 
 ### How do I disconnect?
 

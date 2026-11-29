@@ -79,13 +79,13 @@ A people table has no company size or revenue column, even when those were filte
 
 > Found 1,240 heads of RevOps at Series A and B fintech companies in the UK. The sample has Heads of Revenue Operations at Northwind Pay, Ledgerly and Fernbank.
 >
-> To save the first 300 with work emails: up to [300 × the per-row price from `list_enrichment_options`] credits, charged only for the emails found. Shall I go ahead?
+> To save the first 100 with work emails: up to [100 × the per-row price from `list_enrichment_options`] credits, charged only for the emails found. Shall I go ahead?
 
 After the user agrees:
 
 > Price: [the price line the tool returned].
 >
-> Created **UK fintech RevOps** with 300 people (12 skipped, already in your tables). Work emails are filling in now. [Open in Oneprofile](…)
+> Created **UK fintech RevOps** with 100 people (12 skipped, already in your tables). Work emails are filling in now. [Open in Oneprofile](…)
 >
 > Next I can score each company against your ideal customer, or build a sequence to them.
 
