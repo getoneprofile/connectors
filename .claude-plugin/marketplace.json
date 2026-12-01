@@ -1,0 +1,17 @@
+{
+  "name": "oneprofile",
+  "description": "Find prospects, research them, and run email outreach in your Oneprofile workspace.",
+  "owner": {
+    "name": "Oneprofile",
+    "email": "support@getoneprofile.ai",
+    "url": "https://www.getoneprofile.ai"
+  },
+  "plugins": [
+    {
+      "name": "oneprofile",
+      "source": "./claude",
+      "description": "Find prospects, research them, and run email outreach in your Oneprofile workspace.",
+      "category": "sales"
+    }
+  ]
+}
