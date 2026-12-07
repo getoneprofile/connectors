@@ -1,6 +1,6 @@
 # Oneprofile for Microsoft 365 Copilot
 
-Oneprofile is a go-to-market workspace: you build lists of companies and people, fill them in with researched facts, and write to the ones worth writing to, by email and LinkedIn. This package submits Oneprofile's MCP server to Microsoft's MCP server certification. Once certified, the server is available in Microsoft 365 Copilot chat, Cowork, Copilot Studio and Azure Foundry, acting as the signed-in person in the one Oneprofile workspace they pick.
+Oneprofile finds 100 people who fit your business and researches each with AI. Then it sends warm outreach that converts 2 to 4x better than cold. It also builds lists of companies and people, fills them in with researched facts, and runs email and LinkedIn outreach to the ones worth writing to. This package submits Oneprofile's MCP server to Microsoft's MCP server certification. Once certified, the server is available in Microsoft 365 Copilot chat, Cowork, Copilot Studio and Azure Foundry, acting as the signed-in person in the one Oneprofile workspace they pick.
 
 ## Package layout
 

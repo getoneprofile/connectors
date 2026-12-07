@@ -61,7 +61,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Words in a headline or company description; loose, so only for an idea no other filter carries, never a title or industry."
+            "description": "Words in a headline or company description; loose, only for an idea no other filter carries, never a title. Markets: company_keyword row."
           },
           "job_titles": {
             "type": "array",
@@ -420,7 +420,8 @@
               "find_email",
               "find_phone",
               "enrich_contact",
-              "enrich_company"
+              "enrich_company",
+              "score_icp_fit"
             ],
             "type": "string"
           }
@@ -494,7 +495,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Words in a headline or company description; loose, so only for an idea no other filter carries, never a title or industry."
+            "description": "Words in a headline or company description; loose, so only for an idea no other filter carries, never a title."
           },
           "company_states": {
             "type": "array",
@@ -810,7 +811,8 @@
               "find_email",
               "find_phone",
               "enrich_contact",
-              "enrich_company"
+              "enrich_company",
+              "score_icp_fit"
             ],
             "type": "string"
           }
@@ -966,7 +968,8 @@
               "find_email",
               "find_phone",
               "enrich_contact",
-              "enrich_company"
+              "enrich_company",
+              "score_icp_fit"
             ],
             "type": "string"
           }
@@ -1076,7 +1079,7 @@
     },
     {
       "name": "get_table",
-      "description": "Read one table: its name, its description, how many rows it has, when it was created and last updated (a row added or a value written), its folder (top level when in none), its owner (No owner when none), whether it is archived, and every column with that column's type and whether it is typed in by hand, calculated, or filled in by a run; a select or multi_select column also lists its options, the only values its cells take, and a column that only runs on some rows says so: follows_view names the saved view it follows, has_run_condition marks a condition of its own. It also carries the table's settings (auto_run, keep_existing_results, share_shape_by_link, each on or off, and table_type: person, company or other, and whether its lead search set it), its column groups with their members, and its health: how many cells are currently errored, whether a run is going on right now, and whether the table has hit its row cap. Each column is one short line by default; name columns in columns, or set include_setup, to read them in full: an AI column's prompt, its outputs as name: type, its run condition, model, switches, group, display (hidden, pinned and width as the person asking sees them, the color the team's), what one row costs, the columns it reads and the columns that use it (what depends on this column). Read a column in full before changing it. This is what to read before answering anything about what a table holds, and before writing into a select. It returns no rows; use read_table_rows for those.",
+      "description": "Read one table: its name, its description, how many rows it has, when it was created and last updated (a row added or a value written), its folder (top level when in none), its owner (No owner when none), whether it is archived, and every column with that column's type and whether it is typed in by hand, calculated, or filled in by a run; a select or multi_select column also lists its options, the only values its cells take, and a column that only runs on some rows says so: follows_view names the saved view it follows, has_run_condition marks a condition of its own. It also carries the table's settings (auto_run, keep_existing_results, share_shape_by_link, each on or off, and table_type: person, company or other), its column groups with their members, and its health: how many cells are currently errored, whether a run is going on right now, and whether the table has hit its row cap. Each column is one short line by default; name columns in columns, or set include_setup, to read them in full: an AI column's prompt, its outputs as name: type, its run condition, model, switches, group, display (hidden, pinned and width as the person asking sees them, the color the team's), what one row costs, the columns it reads and the columns that use it (what depends on this column). Read a column in full before changing it. This is what to read before answering anything about what a table holds, and before writing into a select. It returns no rows; use read_table_rows for those.",
       "inputSchema": {
         "properties": {
           "table_id": {
@@ -1111,7 +1114,7 @@
     },
     {
       "name": "read_table_rows",
-      "description": "Read a table's rows as values under the column names the person sees, filtered, sorted and searched in one call. where takes conditions on named columns, all of which hold unless a joiner says or, and a group number brackets some of them: 'SaaS or Fintech, and over 50 people' is the two industries in group 1 joined by or; sort orders the result; contains finds rows by text, in TEXT cells only, so compare numbers and dates with where instead. The matching count comes back whatever the page size is, which is how to answer 'how many rows have no email' without reading any. ids_only answers with row ids alone, ready to hand to edit_table_rows, delete_table_rows or rerun_table_rows. one_row_per keeps, of the rows the rest keeps, the first of each value of one column in table order: values match exactly, case included, and every row blank there stays, a cell of only spaces too. The default page is 20 rows and the most in one call is 100. A cell that is not a plain value comes back marked: [still running] or [waiting to run] while a run is still working on it, [nothing found] when it ran and came back empty, [failed], [not run], [cancelled before it ran], and [out of date] when its inputs changed after it ran, with the old value it still shows. A value the grid marks Low confidence ends in [low confidence] (an email at another company than the row's, say); explain_table_cell gives the reason. Count them apart: while cells are still running, answer like '3 of 5 done, still looking for 2', never 'none found'.",
+      "description": "Read a table's rows as values under the column names the person sees, filtered, sorted and searched in one call. where takes conditions on named columns, all of which hold unless a joiner says or, and a group number brackets some of them: 'SaaS or Fintech, and over 50 people' is the two industries in group 1 joined by or; sort orders the result; contains finds rows by text, in TEXT cells only, so compare numbers and dates with where instead. The matching count comes back whatever the page size is, which is how to answer 'how many rows have no email' without reading any. ids_only answers with row ids alone, ready to hand to edit_table_rows, delete_table_rows or rerun_table_rows. one_row_per keeps, of the rows the rest keeps, the first of each value of one column in table order: values match exactly, case included, and every row blank there stays, a cell of only spaces too. The default page is 20 rows and the most in one call is 100. A cell that is not a plain value comes back marked: [still running] or [waiting to run] while a run is still working on it, [nothing found] when it ran and came back empty, [failed], [not run], [not run: out of credits] when the credits ran out before a run reached it, [cancelled before it ran], and [out of date] when its inputs changed after it ran, with the old value it still shows. A value the grid marks Low confidence ends in [low confidence] (an email at another company than the row's, say); explain_table_cell gives the reason. Count them apart: while cells are still running, answer like '3 of 5 done, still looking for 2', never 'none found'.",
       "inputSchema": {
         "properties": {
           "table_id": {
@@ -1174,7 +1177,7 @@
             "description": "One condition a row has to satisfy.",
             "properties": {
               "column": {
-                "description": "Column name or 'Column \u203a Field'; 'any column' with has_error or has_no_error asks the whole row.",
+                "description": "Column name or 'Column \u203a Field'; 'any column' with has_error or has_no_error asks the whole row; 'Date added' or 'Last updated' the row's dates.",
                 "type": "string"
               },
               "operator": {
@@ -1187,7 +1190,7 @@
               },
               "value": {
                 "type": "string",
-                "description": "Text, read as a number or true/false against such a column. Empty for operators taking none (is_empty, is_true, has_error and the run-state family). The _any_of ones: alternatives separated by commas, one holding a comma in double quotes; (empty) is blank cells. (default: '')"
+                "description": "Text, read as a number or true/false against such a column. Empty for operators taking none (is_empty, is_true, has_error and the run-state family). The _any_of ones: alternatives separated by commas, one holding a comma in double quotes; (empty) is blank cells. between: 'A and B'. within_last, within_next, before_ago, after_ago: '7 days' (or weeks, months). A date: 2026-11-01. (default: '')"
               },
               "joiner": {
                 "type": "string",
@@ -1246,6 +1249,15 @@
               "is_any_of",
               "is_not_any_of",
               "starts_with",
+              "not_starts_with",
+              "ends_with",
+              "not_ends_with",
+              "between",
+              "is_today",
+              "within_last",
+              "within_next",
+              "before_ago",
+              "after_ago",
               "is_true",
               "is_false",
               "is_empty",
@@ -1273,12 +1285,12 @@
     },
     {
       "name": "create_table",
-      "description": "Create a table, empty or filled from CSV the person pasted into the chat. Never make one to stand in for a search that found nobody: say no one matches and offer to widen the filters. Given csv_text the first line is the column names, every column is text, up to 200 rows and 25 columns: a pasted list, not a file. For a file attached to a message use import_file_as_table, which takes any size and types each column; for one not attached, point them at Import from file on the Tables page. Free.",
+      "description": "Create a table, empty or from CSV pasted in the chat (first line the column names, all text, up to 200 rows, 25 columns). Never make one to stand in for a search that found nobody: say no one matches and offer to widen the filters. A file: import_file_as_table if attached, else Import from file on the Tables page. Rows already in a table go to a new one with copy_table_rows and new_table_name, never typed in again here. Free.",
       "inputSchema": {
         "properties": {
           "name": {
             "type": "string",
-            "description": "What to call it, in the person's words, 40 characters at most: detail goes in description. Unique in the workspace: a taken name is refused. Empty when they named none: New table, numbered when taken. (default: '')"
+            "description": "The person's name for it, 40 characters at most, unique in the workspace; empty for New table. (default: '')"
           },
           "description": {
             "type": "string",
@@ -1286,11 +1298,20 @@
           },
           "csv_text": {
             "type": "string",
-            "description": "CSV to fill the table with, first row being the column names. Comma separated, quotes around any value that contains a comma. Leave empty for an empty table. Paste what the person pasted. (default: '')"
+            "description": "CSV, first row the column names, a value holding a comma in quotes; empty for an empty table. (default: '')"
           },
           "folder": {
             "type": "string",
-            "description": "The folder to make it in: name, path or id. A campaign's or a list's tables share one folder named for it; a name not there yet makes it. (default: '')"
+            "description": "The folder: name, path or id. A campaign's or a list's tables share one named for it; a new name makes it. (default: '')"
+          },
+          "table_type": {
+            "type": "string",
+            "enum": [
+              "other",
+              "person",
+              "company"
+            ],
+            "description": "What every row is: person (People to email always is), company, or other. (default: 'other')"
           }
         },
         "type": "object",
@@ -1468,6 +1489,35 @@
       }
     },
     {
+      "name": "get_table_row_copy",
+      "description": "Read how far a copy or move of rows into another table got, by the copy id copy_table_rows answered with: whether it has started, is still copying, has finished or failed, how many rows were copied, how many the other table had no room for and how many were deleted before the copy reached them. This is what answers 'did those rows arrive', and how an AI app follows a copy, since nothing reports back on one: about a minute between looks, then read_table_rows on the other table for the rows themselves. Free.",
+      "inputSchema": {
+        "properties": {
+          "table_id": {
+            "description": "The table the rows were copied from, from a listing.",
+            "type": "string"
+          },
+          "copy_id": {
+            "description": "The copy's id, from copy_table_rows, which names the copy it started.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "table_id",
+          "copy_id"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Read a row copy",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "list_table_runs",
       "description": "Read a table's runs, newest first: what triggered each one, how far it got, how many cells failed, were held back by a run condition (skipped) or ran and found nothing (no data), and how it ended. This is what answers 'is it still running' and 'why did it fill only 40 of 50', and how an AI app follows a run it started, since nothing reports to one: look for the run its start named (its id, or the newest run when the start gave none), about a minute between looks. A running run that has not moved for a few minutes may be waiting to ask again for cells the AI model or a data source was too busy to answer, so do not call it stuck. Free.",
       "inputSchema": {
@@ -1629,7 +1679,7 @@
           },
           "other_action_key": {
             "type": "string",
-            "description": "Enrichment key outside action_key; prefer a fitting built-in agent over a custom prompt. use_case_match finds how the workspace helps each company; message_email writes subject + three emails into the table using its Use case column. Offer build_sequence first for outreach; use message_email only if they still want table copy. Also icp_fit, company_research, person_research, or a key returned by list_enrichment_catalog (prefix optional). First three supply their own business context; output fields get separate columns. Leave empty when action_key covers it. (default: '')"
+            "description": "Enrichment key outside action_key; prefer a fitting built-in agent over a custom prompt. use_case_match finds how the workspace helps each company; message_email writes subject + three emails into the table using its Use case column. Offer build_sequence first for outreach; use message_email only if they still want table copy. Also icp_rank/icp_fit, company_research, person_research, or a key returned by list_enrichment_catalog (prefix optional). First three supply their own business context; output fields get separate columns. Empty when action_key covers it. (default: '')"
           },
           "input_columns": {
             "type": "array",
@@ -1991,7 +2041,7 @@
     },
     {
       "name": "get_sequence",
-      "description": "Read one outreach sequence in full: whether it is a draft, running or paused, the table of people it writes to and how many that comes to (counted in the background after each change, so right after one it waits a few seconds for the fresh count and otherwise says the numbers shown are being updated; a launch always enrols from the table as it is), the senders it sends from and how much they can still send today, who has to approve what, its outbound agent (its Effort, whether it researches people and whether Draft replies is on, for which labels), every step numbered with its wait, either its words or, where the agent writes it, the prompt it writes from, and where it goes next when that is not the step below (a condition's Yes and No, a connection request's Connected and Not accepted and how long it waits for an answer, a jump, an early finish), what one contact costs to walk it at the agent's real prices, while it runs how many contacts are still starting and how many of its tasks wait for approval (the answer to 'has the launch started?'), and EVERYTHING STILL BLOCKING A LAUNCH. That last part is the answer to 'why can't I launch this', so there is no separate pre-flight tool to call. With no sequence named it lists every sequence instead, with status, contact counts and reply rate, which is the right first call when nobody has said which one; scope lists the person's own favorites ('starred') or the ones they opened lately ('recent') instead, as the Sequences list's presets do. Name a sequence by id or by the name on screen. It costs nothing, changes nothing and writes no message; how the agent writes is read and changed with the outbound agent tools.",
+      "description": "Read one outreach sequence in full: whether it is a draft, running or paused, the table it writes to and how many that comes to (counted in the background after each change, so right after one it waits a few seconds for the fresh count and otherwise says the numbers shown are being updated; a launch always enrols from the table as it is), the senders it sends from and how much they can still send today, who has to approve what, its outbound agent (its Effort, whether it researches people and whether Draft replies is on, for which labels), every step numbered with its wait, either its words or, where the agent writes it, the prompt it writes from, and where it goes next when that is not the step below (a condition's Yes and No, a connection request's Connected and Not accepted and how long it waits for an answer, a jump, an early finish), what one contact costs to walk it at the agent's real prices, while it runs how many contacts are still starting and how many of its tasks wait for approval (the answer to 'has the launch started?'), and EVERYTHING STILL BLOCKING A LAUNCH. That last part is the answer to 'why can't I launch this', so there is no separate pre-flight tool to call. With no sequence named it lists every sequence instead, with status, contact counts and reply rate, which is the right first call when nobody has said which one; scope lists the person's own favorites ('starred') or the ones they opened lately ('recent') instead, as the Sequences list's presets do. Name a sequence by id or by the name on screen. It costs nothing, changes nothing and writes no message; how the agent writes is read and changed with the outbound agent tools.",
       "inputSchema": {
         "properties": {
           "sequence": {
@@ -2071,7 +2121,7 @@
     },
     {
       "name": "build_sequence",
-      "description": "Build a whole outreach sequence in one go: its name, the table of people it writes to (it sends weekdays 9 to 5 in each sender's timezone; timezone is for a sender with none), the senders it sends from, and its emails in order with the wait before each one. This is the answer when somebody asks for emails or follow ups for the people in a table: build the draft on that table rather than adding writer columns, which are only for copy they still want kept in the table after being offered this. With no steps it starts on three emails the agent writes, or on the Introduce your company template (campaign introduce_company), whose messages end on the business context's free offer, or ask for a short call when it has none. When they said how the emails should read ('keep them simple') or what each one should get the reader to do ('book a call'), leave steps empty and pass their words as voice and goal: the voice is added to every prompt the agent writes from and the goal is set on the agent as the sequence is built, on this one card, so never follow it with an update_outbound_agent card for the same wish; writer rows set its Effort and research the same way ('research each person first, use the deep model': model_key deep, person_research yes). record_ids builds it for just the rows the person picked. The three emails are ones its outbound agent writes for each contact, the day they are enrolled, 3 days later and 4 days after that. Given steps, they replace that cadence whole. Given template, it starts from a saved sequence template instead (list_sequence_templates lists them), as Use a saved template does on the Sequences page: every step (its wait, its branches, and its words or its prompt), a copy of the agent's settings (its goal, Effort, research and replies), and the sending window, sending priority, Unsubscribe footer, plain text setting, Keep in sync with the table, approvals and opportunity values come with it, a timezone given is not used, and it takes no steps or campaign; the table and senders given are the new sequence's own, and its launch check says what the template's steps still need. Each email is either written by the agent for each contact as they reach it, from a prompt you give it, priced per message by the agent's Effort, or written by you with {{Column name}} variables from the audience table. The agent writes the first email's subject for each contact, and a later email with no subject of its own is saved as a reply to the one before it. It leaves the sequence a DRAFT and sends NOTHING: launch_sequence is a separate step the person asks for after they have read it, edit_sequence_steps is how any other LinkedIn steps and condition branches are added because this tool builds emails and a template's own steps only, and the outbound agent tools are how the agent's goal, Effort and research are set. Read the audience table's columns first so the variables you write match real columns; one that matches nothing stays as literal text and blocks the launch. For email steps, check that the audience table has an email column; when it has none, say so above this card, in the same reply as the call, and offer work-email enrichment. For a LinkedIn-only draft, build the draft then use edit_sequence_steps to REPLACE all default emails with the requested LinkedIn steps and branches; do not require email enrichment or a mailbox. Recheck the audience after replacing the steps because reachability depends on the channels used. Ask which sender only when there is a real choice: the only sender there is gets added without being named, and senders stays empty when none exists. A mailbox that is warming up or has no sends left today is never a reason not to build the draft, because capacity only applies when emails send: build it and say when it can start sending. When the person names the steps, give each its name in their words; otherwise leave names out. Building is free; the answer says what sending will cost the contacts it can reach, which the person is told. Once it is built on a table, call write_sequence_previews in the same reply to write and show every contact's messages, free.",
+      "description": "Build a whole outreach sequence in one go: its name, the table of people it writes to (it sends weekdays 9 to 5 in each sender's timezone; timezone is for a sender with none), the senders it sends from, and its emails in order with the wait before each one. This is the answer when somebody asks for emails or follow ups for the people in a table: build the draft on that table rather than adding writer columns, which are only for copy they still want kept in the table after being offered this. With no steps it starts on three emails the agent writes; for the Warm outreach template, suggest_sequence_approaches reads the table and writes three approaches. When they said how the emails should read ('keep them simple') or what each one should get the reader to do ('book a call'), leave steps empty and pass their words as voice and goal: the voice is added to every prompt the agent writes from and the goal is set on the agent as the sequence is built, on this one card, so never follow it with an update_outbound_agent card for the same wish; writer rows set its Effort and research the same way ('research each person first, use the deep model': model_key deep, person_research yes). record_ids builds it for just the rows the person picked. The three emails are ones its outbound agent writes for each contact, the day they are enrolled, 3 days later and 4 days after that. Given steps, they replace that cadence whole. Given template, it starts from a saved sequence template instead (list_sequence_templates lists them), as Use a saved template does on the Sequences page: every step (its wait, its branches, and its words or its prompt), a copy of the agent's settings (its goal, Effort, research and replies), and the sending window, sending priority, Unsubscribe footer, plain text setting, Keep in sync with the table, approvals and opportunity values come with it, a timezone given is not used, and it takes no steps; the table and senders given are the new sequence's own, and its launch check says what the template's steps still need. Each email is either written by the agent for each contact as they reach it, from a prompt you give it, priced per message by the agent's Effort, or written by you with {{Column name}} variables from the audience table. The agent writes the first email's subject for each contact, and a later email with no subject of its own is saved as a reply to the one before it. It leaves the sequence a DRAFT and sends NOTHING: launch_sequence is a separate step the person asks for after they have read it, edit_sequence_steps is how any other LinkedIn steps and condition branches are added because this tool builds emails and a template's own steps only, and the outbound agent tools are how the agent's goal, Effort and research are set. Read the audience table's columns first so the variables you write match real columns; one that matches nothing stays as literal text and blocks the launch. For email steps, check that the audience table has an email column; when it has none, say so above this card, in the same reply as the call, and offer work-email enrichment. For a LinkedIn-only draft, build the draft then use edit_sequence_steps to REPLACE all default emails with the requested LinkedIn steps and branches; do not require email enrichment or a mailbox. Recheck the audience after replacing the steps because reachability depends on the channels used. Ask which sender only when there is a real choice: the only sender there is gets added without being named, and senders stays empty when none exists. A mailbox that is warming up or has no sends left today is never a reason not to build the draft, because capacity only applies when emails send: build it and say when it can start sending. When the person names the steps, give each its name in their words; otherwise leave names out. Building is free; the answer says what sending will cost the contacts it can reach, which the person is told. Once it is built on a table, call write_sequence_previews in the same reply to write and show every contact's messages, free.",
       "inputSchema": {
         "properties": {
           "name": {
@@ -2084,7 +2134,7 @@
           },
           "table_id": {
             "type": "string",
-            "description": "The table of people it writes to, by id; rows with a usable address are enrolled, email and LinkedIn columns found for you. None named: ask the person which first (ask_question in Oneprofile's chat), or later. Empty means later; it cannot launch then. A table of companies, not people, is refused: find_people with a company_table row naming it finds their people. (default: '')"
+            "description": "The table it writes to, by id; rows with a usable address are enrolled, email and LinkedIn columns found for you. None named: ask the person which first (ask_question in Oneprofile's chat), or later. Empty means later; it cannot launch then. Any table can be the audience, a table of companies too. (default: '')"
           },
           "view_id": {
             "type": "string",
@@ -2118,23 +2168,6 @@
             },
             "description": "The emails, in the order they go out, first to last. Leave it EMPTY to keep the cadence every new sequence starts with: three emails the agent writes for each contact, the day they are enrolled, 3 days later and 4 days after that, each from a default prompt. Give steps only to replace that cadence; what you give replaces it whole and is never added to it. (maxItems: 20)"
           },
-          "campaign": {
-            "type": "string",
-            "enum": [
-              "none",
-              "introduce_company"
-            ],
-            "description": "none: three emails the agent writes. introduce_company: Introduce your company. Not with steps. (default: 'none')"
-          },
-          "channel": {
-            "type": "string",
-            "enum": [
-              "email",
-              "linkedin",
-              "both"
-            ],
-            "description": "For a template: email, linkedin (profile view, request with no note, two messages if accepted), or both (email first). (default: 'email')"
-          },
           "voice": {
             "type": "string",
             "description": "How the person wants the emails to read, in their own words: 'keep them simple'. It is added to the prompt of every step the agent writes, as the sequence is built. Say how to sound, never what to say. Leave empty when they said nothing about it. (maxLength: 600; default: '')"
@@ -2145,7 +2178,7 @@
           },
           "template": {
             "type": "string",
-            "description": "A saved sequence template to start from, by its name exactly as saved or its id. Its steps, prompts, agent settings and sending window come with it, so give no timezone, steps or campaign. Not an email template. (maxLength: 255; default: '')"
+            "description": "A saved sequence template to start from, by its name exactly as saved or its id. Its steps, prompts, agent settings and sending window come with it, so give no timezone or steps. Not an email template. (maxLength: 255; default: '')"
           },
           "template_name": {
             "type": "string",
@@ -2234,7 +2267,7 @@
     },
     {
       "name": "launch_sequence",
-      "description": "Launch a sequence so it starts sending. REAL EMAILS GO TO REAL PEOPLE from this point on, so only ever launch when the person has asked for it in so many words. Each email costs 0.1 credits as it goes out, every message the agent writes costs its Effort level's price on top (get_sequence says what one contact comes to, and the approval card prices the whole launch), a LinkedIn step costs 0.1 to 0.3 an action, and a Browser use step up to 56 credits a contact, 7 credits for each minute it runs, 8 minutes at most. A message the agent writes goes out on its own or waits for a person according to the strictest send mode among the sequence's senders, unless the sequence asks for every email to be approved. A LinkedIn step runs in its sender's paired browser, one at a time at that sender's Time between steps, and waits in Tasks for a person first unless the sender runs LinkedIn automatically and the sequence asks for no approval. The contacts due now start within seconds and the answer says how many, or, when the sending window is closed, when the roster starts. A launch that is not ready is refused with the reasons and nothing is sent; get_sequence lists those same reasons beforehand. A launch always asks a person, whatever the workspace has allowed. Set dry_run to check whether it would launch and who would start without launching or sending anything. Launching a sequence the setup wizard built also researches more of its people (their work email and Why them line), up to the number its setup said the credits cover, from the workspace's balance: get_sequence's launch check says the total beforehand (its wizard_research_rest advice), and the answer says it again.",
+      "description": "Launch a sequence so it starts sending. REAL EMAILS GO TO REAL PEOPLE from this point on, so only ever launch when the person has asked for it in so many words. Each email costs 0.1 credits as it goes out, every message the agent writes costs its Effort level's price on top (get_sequence says what one contact comes to, and the approval card prices the whole launch), a LinkedIn step costs 0.1 to 0.3 an action, and a Browser use step up to 56 credits a contact, 7 credits for each minute it runs, 8 minutes at most. A message the agent writes goes out on its own or waits for a person according to the strictest send mode among the sequence's senders, unless the sequence asks for every email to be approved. A LinkedIn step runs in its sender's paired browser, one at a time at that sender's Time between steps, and waits in Tasks for a person first unless the sender runs LinkedIn automatically and the sequence asks for no approval. The contacts due now start within seconds and the answer says how many, or, when the sending window is closed, when the roster starts. A launch that is not ready is refused with the reasons and nothing is sent; get_sequence lists those same reasons beforehand. A launch always asks a person, whatever the workspace has allowed. Set dry_run to check whether it would launch and who would start without launching or sending anything. Launching a sequence the setup wizard built also researches more of its people (their work email and Why them line), up to the number its setup said the credits cover, from the workspace's balance: get_sequence's launch check says the total beforehand (its wizard_research_rest advice), and the answer says it again. A draft that sends without asking goes live a few minutes later; cancel_launch takes it back until then.",
       "inputSchema": {
         "properties": {
           "sequence_id": {
@@ -2262,6 +2295,34 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": true
+      }
+    },
+    {
+      "name": "cancel_launch",
+      "description": "Cancel launch, in the minutes before a launched draft goes live: it stays a draft and nothing is sent. Refused once it is starting; pause_sequence then.",
+      "inputSchema": {
+        "properties": {
+          "sequence_id": {
+            "description": "The sequence, by id.",
+            "type": "string"
+          },
+          "sequence_name": {
+            "type": "string",
+            "description": "The sequence's name, so the approval card names it rather than an id. Not sent anywhere. (maxLength: 255; default: '')"
+          }
+        },
+        "required": [
+          "sequence_id"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Cancel a launch",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -2298,7 +2359,7 @@
     },
     {
       "name": "resume_sequence",
-      "description": "Start a paused sequence sending again. Every contact picks up at the step it stopped on and nothing restarts at step one, so nobody receives an email twice. The contacts already due start again within seconds inside the sending window, and the LinkedIn steps it held go back in their senders' lines with every approval given while it was paused, at 0.1 credits an email, 0.1 to 0.3 credits a LinkedIn step and up to 56 credits a contact, 7 credits for each minute it runs, 8 minutes at most for a Browser use step, plus the agent's price for every message it writes, which is why this reaches people outside the workspace and asks first. It does not undo an individual contact's stop; change_contact_journeys does that. Set dry_run to check whether it would resume without resuming it or sending anything.",
+      "description": "Start a paused sequence sending again. Every contact picks up at the step it stopped on and nothing restarts at step one, so nobody receives an email twice. The contacts already due start again within seconds inside the sending window, and the LinkedIn steps it held go back in their senders' LinkedIn queues with every approval given while it was paused, at 0.1 credits an email, 0.1 to 0.3 credits a LinkedIn step and up to 56 credits a contact, 7 credits for each minute it runs, 8 minutes at most for a Browser use step, plus the agent's price for every message it writes, which is why this reaches people outside the workspace and asks first. It does not undo an individual contact's stop; change_contact_journeys does that. Set dry_run to check whether it would resume without resuming it or sending anything.",
       "inputSchema": {
         "properties": {
           "sequence_id": {
@@ -2543,7 +2604,7 @@
     },
     {
       "name": "add_contacts_to_sequence",
-      "description": "Add rows of a table to a sequence by row id. The rows must be in the sequence's own audience table; rows from anywhere else are refused, except that a draft with no audience yet takes the added rows as its audience. Rows already in it, rows with no email address, rows on Do not contact, and rows over the limit of contacts per company are skipped, and the count says how many really joined. Added to a DRAFT they wait; added to a RUNNING sequence these people start getting emails within a minute, which is why that case asks a person. Set dry_run to count who would join without adding anybody.",
+      "description": "Add rows of any table to a sequence: by row id, every row matching a filter (where), or the whole table (every_row). Rows of the sequence's own audience table join its audience; rows of another table join beside it and keep reading their own table; a draft with no audience takes them as its audience. Rows already in it, with no email or LinkedIn profile the steps use, on Do not contact, reached before, in cooldown, scored a Poor ICP fit, or whose colleague replied are skipped, and the answer counts each reason and names the first few. People another live sequence holds join anyway and wait until it lets them go, unless skip_in_other_sequences. On a RUNNING sequence they get step 1 on its next send, inside its sending hours and limits, which is why that case asks a person; on a paused one when it resumes; on a draft at launch. Past 1,000 matching rows the add runs in the background. A completed sequence takes nobody: it has to be restarted first. Set dry_run to see all of this without adding anybody. To start a NEW sequence for rows, use suggest_sequence_approaches with record_ids for the rows, or view_id only for a saved view.",
       "inputSchema": {
         "properties": {
           "sequence_id": {
@@ -2551,29 +2612,126 @@
             "type": "string"
           },
           "table_id": {
-            "description": "The table the rows are in. It has to be the sequence's own audience table, unless the sequence is a draft with no audience yet, which takes the added rows as its audience (never a table that lists companies, not people); rows from anywhere else cannot be added.",
+            "description": "The table the rows are in: any table of the workspace. Rows of the sequence's own audience table join its audience; rows of any other table join beside it and keep reading their own table. A draft with no audience yet takes the rows as its audience.",
             "type": "string"
           },
           "record_ids": {
-            "description": "The rows to add, by row id, up to 1000 at a time. (minItems: 1; maxItems: 1000)",
+            "type": "array",
             "items": {
               "type": "string"
             },
-            "type": "array"
+            "description": "The rows to add, by row id, up to 1000 at a time. Leave empty and set where, or every_row, to describe them instead. (maxItems: 1000)"
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/RowFilterArg"
+            },
+            "description": "Add every row of the table matching all of these conditions, however many: past 1,000 they are added in the background. (maxItems: 8)"
+          },
+          "every_row": {
+            "type": "boolean",
+            "description": "Add every row of the table. Only true when the person said the whole table; it is not the default for a call that forgot its rows. (default: False)"
+          },
+          "skip_in_other_sequences": {
+            "type": "boolean",
+            "description": "Leave out people another live sequence holds. By default they join anyway and wait, starting here once that sequence lets them go; set it only when the person said to skip them. (default: False)"
           },
           "dry_run": {
             "type": "boolean",
-            "description": "True counts the rows the sequence would take and adds nobody: no card, nothing sent. Leave it false to add. (default: False)"
+            "description": "True says who would join and who would be skipped and why, and adds nobody: no card, nothing sent. Leave it false to add. (default: False)"
           }
         },
         "required": [
           "sequence_id",
-          "table_id",
-          "record_ids"
+          "table_id"
         ],
         "type": "object",
         "additionalProperties": false,
-        "$defs": {}
+        "$defs": {
+          "RowFilterArg": {
+            "description": "One condition a row has to satisfy.",
+            "properties": {
+              "column": {
+                "description": "Column name or 'Column \u203a Field'; 'any column' with has_error or has_no_error asks the whole row; 'Date added' or 'Last updated' the row's dates.",
+                "type": "string"
+              },
+              "operator": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TableFilterOperator"
+                  }
+                ],
+                "description": "has_error, has_results, has_not_run, is_stale and run_stopped ask what a cell's last run DID; has_error also finds a bad email or link. The rest: what it HOLDS."
+              },
+              "value": {
+                "type": "string",
+                "description": "Text, read as a number or true/false against such a column. Empty for operators taking none (is_empty, is_true, has_error and the run-state family). The _any_of ones: alternatives separated by commas, one holding a comma in double quotes; (empty) is blank cells. between: 'A and B'. within_last, within_next, before_ago, after_ago: '7 days' (or weeks, months). A date: 2026-11-01. (default: '')"
+              },
+              "joiner": {
+                "type": "string",
+                "enum": [
+                  "and",
+                  "or"
+                ],
+                "description": "or: any condition at its level may hold; and: all. (default: 'and')"
+              },
+              "group": {
+                "type": "integer",
+                "description": "Conditions sharing 1, 2... are bracketed. (minimum: 0; maximum: 8; default: 0)"
+              }
+            },
+            "required": [
+              "column",
+              "operator",
+              "value",
+              "joiner",
+              "group"
+            ],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "TableFilterOperator": {
+            "enum": [
+              "eq",
+              "neq",
+              "gt",
+              "gte",
+              "lt",
+              "lte",
+              "contains",
+              "not_contains",
+              "contains_any_of",
+              "not_contains_any_of",
+              "is_any_of",
+              "is_not_any_of",
+              "starts_with",
+              "not_starts_with",
+              "ends_with",
+              "not_ends_with",
+              "between",
+              "is_today",
+              "within_last",
+              "within_next",
+              "before_ago",
+              "after_ago",
+              "is_true",
+              "is_false",
+              "is_empty",
+              "is_not_empty",
+              "has_error",
+              "has_no_error",
+              "has_results",
+              "has_no_results",
+              "has_not_run",
+              "is_stale",
+              "is_not_stale",
+              "run_condition_not_met",
+              "run_stopped"
+            ],
+            "type": "string"
+          }
+        }
       },
       "annotations": {
         "title": "Add contacts to a sequence",
@@ -2584,7 +2742,7 @@
     },
     {
       "name": "find_missing_emails",
-      "description": "Look up work emails for the contacts in a sequence's audience that have none, so its email steps can reach them. It covers only the audience rows with no address that a work email lookup has not tried yet, the same contacts the launch check lists as 'Find work emails for N contacts', and never a row that already has one. It spends credits per contact, so it always asks and the card quotes the price; to quote it in a reply first, read the estimate_missing_emails endpoint. When the audience table has no Work email column it adds one, bound to the name and company columns; when the sequence's email column already is one, found addresses land in it; otherwise a Default if empty column reads the email column first and the found email second, and the sequence switches to it once it has filled in. Emails arrive row by row over the next minutes. It does not verify addresses or launch anything.",
+      "description": "Look up work emails for the contacts in a sequence's audience that have none, so its email steps can reach them. It covers only the audience rows with no address that a work email lookup has not tried yet, the same contacts the launch check lists as 'Find work emails for N contacts', and never a row that already has one. It spends credits per contact, so it always asks and the card quotes the price. When the audience table has no Work email column it adds one, bound to the name and company columns; when the sequence's email column already is one, found addresses land in it; otherwise a Default if empty column reads the email column first and the found email second, and the sequence switches to it once it has filled in. Emails arrive row by row over the next minutes. It does not verify addresses or launch anything.",
       "inputSchema": {
         "properties": {
           "sequence_id": {
@@ -2605,6 +2763,38 @@
       },
       "annotations": {
         "title": "Find missing work emails",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "score_sequence_icp_fit",
+      "description": "The launch check's Score ICP fit: scores (Strong, Possible or Poor) the people a sequence would write to that have no score yet, adding an ICP fit column to the audience table when it has none, so the poor fits are left out. Anyone already scored is reused free. Spends credits per person; dry_run gives the count and price, scoring nothing. Scores arrive row by row. Only while ICP fit is on.",
+      "inputSchema": {
+        "properties": {
+          "sequence_id": {
+            "description": "The sequence, by id.",
+            "type": "string"
+          },
+          "sequence_name": {
+            "type": "string",
+            "description": "The sequence's name, so the approval card names it rather than an id. Not sent anywhere. (maxLength: 255; default: '')"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "True says how many people it would score and the price, and scores nothing: no card. Leave it false to score. (default: False)"
+          }
+        },
+        "required": [
+          "sequence_id"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Score a sequence's ICP fit",
         "readOnlyHint": false,
         "destructiveHint": false,
         "openWorldHint": true
@@ -2634,6 +2824,10 @@
           "sequence_id": {
             "type": "string",
             "description": "Only one sequence's numbers, as the analytics page shows them scoped to it. Empty for the whole workspace. (maxLength: 64; default: '')"
+          },
+          "by_day": {
+            "type": "boolean",
+            "description": "True adds one line a day: emails sent, replies, LinkedIn messages and connection requests, each a whole UTC day, the rows the page's Download CSV saves for a report in a sheet. (default: False)"
           }
         },
         "type": "object",
@@ -2659,7 +2853,7 @@
     },
     {
       "name": "get_sequence_performance",
-      "description": "Read one sequence's funnel: its contacted, replied, positive (a person's label, or the agent's where the contact clearly showed interest), bounced, opted out and said no numbers over all time, a week or a month; where every contact currently stands; each step's own sent, replies and bounces over all time, which is what says WHICH email is working, each step named as the Builder names it ('Step 2 \u00b7 Email 2'; call a step by that name, never by an email's subject); on a step under an A/B test, each variant's sent, positive, replied and bounced and the verdict in the panel's words ('Variant B is winning', 'Too early to tell'), a winner judged on positive replies; how many are waiting at a step right now and how each condition split its contacts, and each connection request by branch and why, with how many still wait for an answer; and where the audience table keeps every email and LinkedIn message it sent, its '<sequence>: messages' column, one list per contact. There is no separate sent emails table any more. No open rate and no click rate exist here either. It costs nothing and changes nothing. Counts are not reply evidence: before diagnosing reply quality or copy, read_inbox for this sequence and read_conversation for representative exchanges now. If none came back, inspect sent messages and say no replies were available.",
+      "description": "Read one sequence's funnel: its contacted, replied, positive (a person's label, or the agent's where the contact clearly showed interest), bounced, opted out and said no numbers over all time, a week or a month; where every contact currently stands; each step's own sent, replies and bounces over all time, which is what says WHICH email is working, each step named as the Builder names it ('Step 2 \u00b7 Email 2'; call a step by that name, never by an email's subject); on a step under an A/B test, each variant's sent, positive, replied and bounced and the verdict in the panel's words ('Variant B won', 'No clear winner', 'Too early to tell'), judged once on positive replies; how many are waiting at a step right now and how each condition split its contacts, and each connection request by branch and why, with how many still wait for an answer; and where the audience table keeps every email and LinkedIn message it sent, its '<sequence>: messages' column, one list per contact. There is no separate sent emails table any more. No open rate and no click rate exist here either. It costs nothing and changes nothing. Counts are not reply evidence: before diagnosing reply quality or copy, read_inbox for this sequence and read_conversation for representative exchanges now. If none came back, inspect sent messages and say no replies were available.",
       "inputSchema": {
         "properties": {
           "sequence_id": {
@@ -2962,7 +3156,7 @@
             "description": "One condition a row has to satisfy.",
             "properties": {
               "column": {
-                "description": "Column name or 'Column \u203a Field'; 'any column' with has_error or has_no_error asks the whole row.",
+                "description": "Column name or 'Column \u203a Field'; 'any column' with has_error or has_no_error asks the whole row; 'Date added' or 'Last updated' the row's dates.",
                 "type": "string"
               },
               "operator": {
@@ -2975,7 +3169,7 @@
               },
               "value": {
                 "type": "string",
-                "description": "Text, read as a number or true/false against such a column. Empty for operators taking none (is_empty, is_true, has_error and the run-state family). The _any_of ones: alternatives separated by commas, one holding a comma in double quotes; (empty) is blank cells. (default: '')"
+                "description": "Text, read as a number or true/false against such a column. Empty for operators taking none (is_empty, is_true, has_error and the run-state family). The _any_of ones: alternatives separated by commas, one holding a comma in double quotes; (empty) is blank cells. between: 'A and B'. within_last, within_next, before_ago, after_ago: '7 days' (or weeks, months). A date: 2026-11-01. (default: '')"
               },
               "joiner": {
                 "type": "string",
@@ -3034,6 +3228,15 @@
               "is_any_of",
               "is_not_any_of",
               "starts_with",
+              "not_starts_with",
+              "ends_with",
+              "not_ends_with",
+              "between",
+              "is_today",
+              "within_last",
+              "within_next",
+              "before_ago",
+              "after_ago",
               "is_true",
               "is_false",
               "is_empty",
@@ -3227,7 +3430,7 @@
             "description": "One condition a row has to satisfy.",
             "properties": {
               "column": {
-                "description": "Column name or 'Column \u203a Field'; 'any column' with has_error or has_no_error asks the whole row.",
+                "description": "Column name or 'Column \u203a Field'; 'any column' with has_error or has_no_error asks the whole row; 'Date added' or 'Last updated' the row's dates.",
                 "type": "string"
               },
               "operator": {
@@ -3240,7 +3443,7 @@
               },
               "value": {
                 "type": "string",
-                "description": "Text, read as a number or true/false against such a column. Empty for operators taking none (is_empty, is_true, has_error and the run-state family). The _any_of ones: alternatives separated by commas, one holding a comma in double quotes; (empty) is blank cells. (default: '')"
+                "description": "Text, read as a number or true/false against such a column. Empty for operators taking none (is_empty, is_true, has_error and the run-state family). The _any_of ones: alternatives separated by commas, one holding a comma in double quotes; (empty) is blank cells. between: 'A and B'. within_last, within_next, before_ago, after_ago: '7 days' (or weeks, months). A date: 2026-11-01. (default: '')"
               },
               "joiner": {
                 "type": "string",
@@ -3280,6 +3483,15 @@
               "is_any_of",
               "is_not_any_of",
               "starts_with",
+              "not_starts_with",
+              "ends_with",
+              "not_ends_with",
+              "between",
+              "is_today",
+              "within_last",
+              "within_next",
+              "before_ago",
+              "after_ago",
               "is_true",
               "is_false",
               "is_empty",
@@ -3420,7 +3632,7 @@
     },
     {
       "name": "list_senders",
-      "description": "List who this workspace can send as: each sender's name, how many mailboxes it holds, how many emails it has sent today against what it may send, its send mode (Send when confident, Always ask or Always send, which says how much of what the agent writes goes out without a person), its job title and booking link, its timezone and where it came from (chosen by a person, detected from its LinkedIn browser, or a guess), whose midnight resets its daily limits and whose hours its sequences send in, its signature (trimmed here, whole when one sender is read), and the LinkedIn identity paired with it with today's connection requests against the cap. Give profile_id to read one sender on its own, which is the read to take before changing a signature. This is where every other tool in this family gets its ids. A sender with no mailbox is a draft and sends nothing, which the answer says. It does not read the mailboxes themselves, and it does not read a sender's LinkedIn ceilings: get_sender_linkedin does that. Free, and it changes nothing.",
+      "description": "List who this workspace can send as: each sender's name, how many mailboxes it holds, how many emails it has sent today against what it may send, its send mode (Send when confident, Ask me first or Send automatically, which says how much of what the agent writes goes out without a person), its job title and booking link, its timezone and where it came from (chosen by a person, Same as workspace, detected from its LinkedIn browser, or a guess), whose midnight resets its daily limits and whose hours its sequences send in, its signature (trimmed here, whole when one sender is read), and the LinkedIn identity paired with it with today's connection requests against the cap. Give profile_id to read one sender on its own, which is the read to take before changing a signature. This is where every other tool in this family gets its ids. A sender with no mailbox is a draft and sends nothing, which the answer says. It does not read the mailboxes themselves, and it does not read a sender's LinkedIn ceilings: get_sender_linkedin does that. Free, and it changes nothing.",
       "inputSchema": {
         "properties": {
           "search": {
@@ -3544,11 +3756,13 @@
                 "linkedin_only",
                 "send_interrupted",
                 "sender_switched_to_manual",
-                "never_say"
+                "never_say",
+                "model_changed",
+                "fit_doubt"
               ],
               "type": "string"
             },
-            "description": "Only tasks held for a person for one of these reasons, which is how 'what was the agent unsure of' (low_confidence) or 'what did the checks catch' (findings, policy) is read: the Tasks page's Why it needs approval. Each row says its reason in words under held_because. The queue itself applies it, so it reaches every task. Empty for every reason. (maxItems: 28)"
+            "description": "Only tasks held for a person for one of these reasons, which is how 'what was the agent unsure of' (low_confidence) or 'what did the checks catch' (findings, policy) is read: the Tasks page's Why it needs approval. Each row says its reason in words under held_because. The queue itself applies it, so it reaches every task. Empty for every reason. (maxItems: 30)"
           },
           "search": {
             "type": "string",
@@ -4130,7 +4344,7 @@
     },
     {
       "name": "update_business_context",
-      "description": "Write new text into one or more of the seven business context fields, or set Company type or Sells to (keep leaves either as it is). Each field sent REPLACES that field whole rather than being added to, so read it with get_business_context first and send the old text back along with the new when somebody is adding to it. A field left empty is untouched: to empty one, name it in clear_fields, which asks the person first because the text is not kept. The card shows each field as it is and as it would be, and a call that changes nothing is refused. This is the tool for 'we also sell to X', 'add this case study', 'stop saying we are a startup' and 'change our company voice' (we spell it the British way, we say members not customers); how bold or warm the emails sound goes in the sequence's message prompts instead. It will not touch the reference documents, and it does not rewrite anything already generated: every AI feature picks the new text up on its next run. Only a workspace admin can change the business context; a member is refused before any card. Never say is a list, changed with add_never_say and remove_never_say ('never say guaranteed ROI', 'don't mention Acme'): unlike Voice, which is advice, every message the agent writes is checked against it, in any language and in other words, written again without the phrase, then held in Tasks for a person. A phrase added also holds the messages already waiting to go out that say it (each needs Approve anyway); ask the person whether to leave them held or rewrite them (waiting), and never pick for them.",
+      "description": "Write new text into one or more of the seven business context fields, or set Company type or Sells to (keep leaves either as it is). Each field sent REPLACES that field whole rather than being added to, so read it with get_business_context first and send the old text back along with the new when somebody is adding to it. A field left empty is untouched: to empty one, name it in clear_fields, which asks the person first because the text is not kept. The card shows each field as it is and as it would be, and a call that changes nothing is refused. This is the tool for 'we also sell to X', 'add this case study', 'stop saying we are a startup' and 'change our company voice' (we spell it the British way, we say members not customers); how bold or warm the emails sound goes in the sequence's message prompts instead. It will not touch the reference documents, and it does not rewrite anything already generated: every AI feature picks the new text up on its next run. Only a workspace admin can change the business context; a member is refused before any card. Never say is a list, changed with add_never_say and remove_never_say ('never say guaranteed ROI', 'don't mention Acme'): unlike Voice, which is advice, every message the agent writes is checked against it, in any language and in other words, written again without the phrase, then held in Tasks for a person. A phrase added also holds the messages already waiting to go out that say it (each waits for a person's Approve); ask the person whether to leave them held or rewrite them (waiting), and never pick for them. The Never list (never_fit: companies or people never worth selling to) and Notes (fit_notes) are the two sections only ICP fit reads; changing them, or the company description, ideal customer profile, buyer personas or social proof, makes a new business context version.",
       "inputSchema": {
         "properties": {
           "company_description": {
@@ -4155,11 +4369,19 @@
           },
           "pilot_offer": {
             "type": "string",
-            "description": "Free offer: what the company's own website gives a new customer free to start (a free trial, plan, pilot, audit or sample), in a line. Only what the site or the person says they offer, never one you made up; empty when they offer nothing free. The Introduce your company sequence template ends on it, and asks for a short call while it is empty. Replaces the whole field."
+            "description": "Free offer: what the company's own website gives a new customer free to start (a free trial, plan, pilot, audit or sample), in a line. Only what the site or the person says they offer, never one you made up; empty when they offer nothing free. The Warm outreach sequence template ends on it, and asks for a short call while it is empty. Replaces the whole field."
           },
           "voice": {
             "type": "string",
             "description": "Voice: how the company words things, as properties rather than quotes. Its spelling, how formal it is, what it calls its product and its buyers, jargon it avoids. Every email the agent writes matches it. Not how bold or warm one sequence's emails sound, which goes in that sequence's message prompts. Replaces the whole field."
+          },
+          "never_fit": {
+            "type": "string",
+            "description": "Never list: companies or people never worth selling to, one a line (a competitor, a current customer, a kind of company). ICP fit judges against it; not Never say, which is phrases a message may not use. Replaces the whole field, so send every line that should stay."
+          },
+          "fit_notes": {
+            "type": "string",
+            "description": "Notes: what the ICP fit agent should know when it judges a person or company ('franchises count as one company'). Replaces the whole field."
           },
           "company_type": {
             "$ref": "#/$defs/CompanyTypeChoice",
@@ -4190,14 +4412,14 @@
               "rewrite",
               "leave"
             ],
-            "description": "What happens to the messages already waiting to go out that a phrase added to Never say holds: keep or leave (the default: they stay held in Tasks, each needing Approve anyway, the page's Leave them) or rewrite (written again without the phrase now, free, at most 5 in the workspace, soonest sending first: Rewrite them). Ask the person which before adding a phrase; never pick for them. (default: 'keep')"
+            "description": "What happens to the messages already waiting to go out that a phrase added to Never say holds: keep or leave (the default: they stay held in Tasks until a person approves each, the page's Leave them) or rewrite (written again without the phrase now, free, at most 5 in the workspace, soonest sending first: Rewrite them). Ask the person which before adding a phrase; never pick for them. (default: 'keep')"
           },
           "clear_fields": {
             "type": "array",
             "items": {
               "$ref": "#/$defs/ContextField"
             },
-            "description": "The fields to EMPTY, by these names: company_description, ideal_customer_profile, ideal_buyer_personas, interest_signals, social_proof, pilot_offer, voice, company_type, sells_to. The only way to empty one: a field left empty above is kept as it is. Emptying asks the person first, because the text there is not kept anywhere. (maxItems: 9)"
+            "description": "The fields to EMPTY, by these names: company_description, ideal_customer_profile, ideal_buyer_personas, interest_signals, social_proof, pilot_offer, voice, never_fit, fit_notes, company_type, sells_to. The only way to empty one: a field left empty above is kept as it is. Emptying asks the person first, because the text there is not kept anywhere. (maxItems: 11)"
           }
         },
         "type": "object",
@@ -4235,6 +4457,8 @@
               "social_proof",
               "pilot_offer",
               "voice",
+              "never_fit",
+              "fit_notes",
               "company_type",
               "sells_to"
             ],
@@ -4463,7 +4687,7 @@
     },
     {
       "name": "get_first_sequence",
-      "description": "Read where the workspace's first sequence stands: the sequence the setup wizard builds from the company's website, in its five steps (Research your company, Choose who to reach, Find people, Review the messages, Connect your mailbox). Says the step it is at and which tool goes on; start_first_sequence_sending starts it sending once the person asks, and at Connect your mailbox the answer names the Google account it sends from. Once launched, says whether it is sending or paused. With wait it waits up to a minute for the next step to land. Free.",
+      "description": "Read where the workspace's first sequence stands: the sequence the setup wizard builds from the company's website, in its five steps (Research your company, Choose who to reach, Find people, Review the messages, Connect your mailbox). Says the step it is at and which tool goes on; start_first_sequence_sending starts it sending once the person asks, and at Connect your mailbox the answer names the Google account it sends from. Once launched, says whether it is sending or paused. Lists the approaches on a sequence written for everyone. With wait it waits up to a minute for the next step to land. Free.",
       "inputSchema": {
         "properties": {
           "wait": {
@@ -4485,20 +4709,20 @@
     },
     {
       "name": "start_first_sequence",
-      "description": "Set up a new workspace's first sequence from the company's website, as the setup wizard after sign-up does: it finds up to 100 people who fit the ideal customer profile and writes each a personal sequence, as many as the workspace's credits cover, sent from the person's own mailbox once they ask to start sending. This call reads the website into the business context and suggests audiences (buyers by job title and company); pick_first_sequence_audience then finds and writes to the people of one. With no website named it looks up the one the sign-in email names, to confirm. Waits up to a minute for the audiences. This call is free. Only the person who created the workspace may start it; refused for a personal mail domain, while another website's research runs, and past three companies a day. A website other than the one the business context was written from is refused until replace_business_context is set, which rewrites what the workspace says it sells. One is set up at a time: when one is already being set up, says where it stands instead, unless its website could not be read or another website is named before its people are found: then it starts over.",
+      "description": "Set up a new workspace's first sequence from the company's website, as the setup wizard after sign-up does: it finds 100 people who fit the ideal customer profile, researches each one with AI, and writes them one warm sequence from the approach the person picks, sent from the person's own mailbox once they ask to start sending. This call reads the website into the business context and suggests audiences (buyers by job title and company); pick_first_sequence_audience then finds and writes to the people of one. With no website named it looks up the one the sign-in email names, to confirm. Waits up to a minute for the audiences. This call is free. Only the person who created the workspace may start it; refused for a personal mail domain, while another website's research runs, and past three companies a day. A website other than the one the business context was written from is refused until replace_business_context is set, which rewrites what the workspace says it sells. One is set up at a time: when one is already being set up, says where it stands instead, unless its website could not be read or another website is named before its people are found: then it starts over.",
       "inputSchema": {
         "properties": {
           "domain": {
             "type": "string",
-            "description": "The company's website, like acme.com, as the person confirmed it. Empty starts nothing: it answers the domain of their sign-in address to confirm with them first (a personal address like gmail.com names none: ask for the website). (maxLength: 255; default: '')"
+            "description": "The company's website, like acme.com, as the person confirmed it. Empty starts nothing: it answers the domain of their sign-in address to confirm with them first (a personal address like gmail.com names none: ask for the website). (maxLength: 2048; default: '')"
           },
           "replace_business_context": {
             "type": "boolean",
-            "description": "Only once the person said yes to rewriting a business context written from another website. (default: False)"
+            "description": "Only once the person said yes to rewriting a business context written from another website, or one written by hand that the website replaces. (default: False)"
           },
           "description": {
             "type": "string",
-            "description": "Only when reading the website failed: what the company sells and who buys it, in the person's own two sentences. The audiences are written from it and the site is not read again. (maxLength: 600; default: '')"
+            "description": "Only when reading the website failed: what the company sells and who buys it, in the person's own two sentences, at least 30 characters. The audiences are written from it and the site is not read again. (maxLength: 600; default: '')"
           }
         },
         "type": "object",
@@ -4515,23 +4739,25 @@
     },
     {
       "name": "pick_first_sequence_audience",
-      "description": "Pick the audience of the workspace's first sequence, by its number on get_first_sequence: finds up to 100 people of it, researches the first five (work email, why them) and writes their first messages, waiting up to a minute for them. The rest are researched once it starts, from the workspace's own credits, as far as they cover: the answer says how many. A pick stands once people are found; with switch it finds new people for another audience and writes to five, removing the people and messages of the one before. Refused for an audience matching under 50 people.",
+      "description": "Pick the audience of the workspace's first sequence, by its number on get_first_sequence: finds 100 people of it, researches the first 5 with AI (work email, why them) and reads them for three approaches, waiting up to a minute. The rest are researched once it starts sending. A pick stands once people are found; with switch it finds new people for another audience and suggests three approaches again, removing the people and approaches of the one before. Refused for an audience matching under 50 people. When none offered fits, describe says who the person wants to reach in their own words: it is written up as their own audience, counted and picked.",
       "inputSchema": {
         "properties": {
           "number": {
-            "description": "The audience's number, as get_first_sequence lists it: [1] is 1. (minimum: 1)",
-            "type": "integer"
+            "type": "integer",
+            "description": "The audience's number, as get_first_sequence lists it: [1] is 1. Left out with describe."
           },
           "switch": {
             "type": "boolean",
             "description": "Replace an audience already picked with this one: its people and emails are removed and this one's are found and written. (default: False)"
+          },
+          "describe": {
+            "type": "string",
+            "description": "Who the person wants to reach, in their own words, when none of the audiences offered fits (\"heads of sales at software companies in Europe\"): written up as their own audience, counted, then picked. Before an audience is picked; number is left out."
           }
         },
-        "required": [
-          "number"
-        ],
         "type": "object",
         "additionalProperties": false,
+        "required": [],
         "$defs": {}
       },
       "annotations": {
@@ -4543,7 +4769,7 @@
     },
     {
       "name": "remove_first_sequence_people",
-      "description": "Take people out of the first sequence before it launches: by their full name as get_first_sequence lists them (a duplicate, a junk record), and everyone at the companies named (current customers, open deals), by domain or name. A domain also goes on the workspace's do-not-contact list, so no sequence writes there. Someone whose messages are written is skipped, so nothing written for them sends. Free. Refused once the sequence has launched. Set dry_run to count who would leave without taking anyone out.",
+      "description": "Take people out of the first sequence before it launches: by their full name as get_first_sequence lists them (a duplicate, a junk record), and everyone at the companies named (current customers, open deals), by domain or name. A domain also goes on the workspace's do-not-contact list, so no sequence writes there. Free. Refused once the sequence has launched. Set dry_run to count who would leave without taking anyone out.",
       "inputSchema": {
         "properties": {
           "people": {
@@ -4556,7 +4782,8 @@
           "companies": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "description": "minLength: 1; maxLength: 120"
             },
             "description": "Companies whose people all leave, such as current customers or open deals: a domain (acme.com, also put on the workspace's do-not-contact list) or a name. (maxItems: 100)"
           },
@@ -4589,17 +4816,18 @@
           "locations": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "description": "minLength: 1; maxLength: 80"
             },
             "description": "The countries or regions its people are in, such as Germany or Europe; empty for anywhere. Replaces the places it had. (maxItems: 5)"
           },
           "headcount_min": {
             "type": "integer",
-            "description": "The fewest employees at their companies; 0 for no floor. (minimum: 0; default: 0)"
+            "description": "The fewest employees at their companies; 0 for no floor. (minimum: 0; maximum: 1000000; default: 0)"
           },
           "headcount_max": {
             "type": "integer",
-            "description": "The most employees at their companies; 0 for no ceiling. (minimum: 0; default: 0)"
+            "description": "The most employees at their companies; 0 for no ceiling. (minimum: 0; maximum: 1000000; default: 0)"
           }
         },
         "required": [
@@ -4675,35 +4903,25 @@
       }
     },
     {
-      "name": "approve_first_sequence_emails",
-      "description": "Mark a person's first emails Looks good in the workspace's first sequence (the one the setup wizard builds), once the person says they look good: the Looks good of the setup page. These are what send, what the feedback proposed is saved, and the sequence is ready to start sending (start_first_sequence_sending). Name the email by the number get_first_sequence shows before it. Free.",
-      "inputSchema": {
-        "properties": {
-          "person": {
-            "type": "integer",
-            "description": "The number get_first_sequence shows before the email: [1] is 1. (minimum: 1; maximum: 100; default: 1)"
-          }
-        },
-        "type": "object",
-        "additionalProperties": false,
-        "required": [],
-        "$defs": {}
-      },
-      "annotations": {
-        "title": "Looks good: the first emails",
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": false
-      }
-    },
-    {
       "name": "show_first_sequence_steps",
-      "description": "Write and show every step of one person's sequence in the workspace's first sequence (the one the setup wizard builds): the follow-up emails and LinkedIn messages, not only the first ones, so the person reads what sends before they launch. The setup page's Show every step. Also says where each claim in the first email came from (their row, research on them, the website, only the feedback) and which nothing backs, and the learnings that state what the website does not, as the setup page marks them before launch. Name the email by the number get_first_sequence shows before it. Free: the follow-ups it writes are kept in the first sequence, as the page's are.",
+      "description": "Show every step of an approach of the workspace's first sequence (the one the setup wizard builds): its emails and LinkedIn messages, day by day, as one of the sample people reads them, so the person reads what sends before they launch. The setup page's Every step. Name the approach by the number get_first_sequence shows before it, or 0 for the one built, the variant A or B, and the sample person by their number. Free.",
       "inputSchema": {
         "properties": {
           "person": {
             "type": "integer",
-            "description": "The number get_first_sequence shows before the email: [1] is 1. (minimum: 1; maximum: 100; default: 1)"
+            "description": "The number get_first_sequence shows before the sample person: [1] is 1. (minimum: 1; maximum: 100; default: 1)"
+          },
+          "approach": {
+            "type": "integer",
+            "description": "The approach's number on get_first_sequence, or 0 for the one built. (minimum: 0; maximum: 4; default: 0)"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ],
+            "description": "Which of the 2 variants: A or B. (default: 'A')"
           }
         },
         "type": "object",
@@ -4712,68 +4930,81 @@
         "$defs": {}
       },
       "annotations": {
-        "title": "Write every step",
-        "readOnlyHint": false,
+        "title": "Read every step",
+        "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false
       }
     },
     {
-      "name": "edit_first_sequence_email",
-      "description": "Edit a first email of the workspace's first sequence (the one the setup wizard builds) by hand, as the setup page's Edit does: the words given send to that person as written, the signature added below. For a small exact change the person spells out (fix a word, drop a sentence); for a change in tone or approach, give_first_sequence_feedback teaches the agent instead. Name the email by the number get_first_sequence shows before it. Free. Refused once the sequence has started.",
+      "name": "choose_first_sequence_approach",
+      "description": "On a first sequence written for everyone (get_first_sequence lists three approaches under Review the messages): build one by its number, as Use this approach does; a number once one is built replaces it. undo deletes the built one, as Pick another approach does. Building saves what the notes on that approach teach (rewrite_first_sequence_approach) as the sequence's own learnings. A goal in the person's words reads the same people again for three new approaches, the notes not used leaving the cards unsaved; own adds the person's own approach as [4] when they are labelled; read_again reads them after a failed read. Free; nothing sends before Connect your mailbox.",
       "inputSchema": {
         "properties": {
-          "person": {
-            "description": "The number get_first_sequence shows before the email: [1] is 1. (minimum: 1; maximum: 100)",
-            "type": "integer"
+          "approach": {
+            "type": "integer",
+            "description": "The approach to build, [1] to [4] as get_first_sequence numbers them; else 0. (minimum: 0; maximum: 4; default: 0)"
           },
-          "body": {
-            "description": "The whole email as it should send, without the signature: it is added below. The words get_first_sequence shows, with only the person's change made. (minLength: 1; maxLength: 5000)",
-            "type": "string"
-          },
-          "subject": {
+          "goal": {
             "type": "string",
-            "description": "The subject; left out keeps the one written."
+            "description": "The person's goal in their words, for three new approaches from the same people. (maxLength: 500; default: '')"
+          },
+          "own": {
+            "type": "string",
+            "description": "When the approaches are labelled (Recommended, Second best, Bold idea): the person's own approach in their words, added as [4]. A new one replaces it."
+          },
+          "read_again": {
+            "type": "boolean",
+            "description": "Read the people again after the read failed. (default: False)"
+          },
+          "undo": {
+            "type": "boolean",
+            "description": "Delete the built sequence; the approaches show again. (default: False)"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "With undo: say what it deletes, deleting nothing. (default: False)"
           }
         },
-        "required": [
-          "person",
-          "body"
-        ],
         "type": "object",
         "additionalProperties": false,
+        "required": [],
         "$defs": {}
       },
       "annotations": {
-        "title": "Edit a first email",
+        "title": "Choose the first sequence's approach",
         "readOnlyHint": false,
         "destructiveHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     },
     {
-      "name": "give_first_sequence_feedback",
-      "description": "Give feedback on a first email of the workspace's first sequence (the one the setup wizard builds), in the person's own words: the agent learns from it and writes that person's email again, and keeps doing it for the rest. Name the email by the number get_first_sequence shows before it. Waits up to a minute (less from an AI app) for the new words; if they are not ready, get_first_sequence shows them. Free.",
+      "name": "rewrite_first_sequence_approach",
+      "description": "Give feedback on one approach of the workspace's first sequence (get_first_sequence lists three under Review the messages), as the Feedback column under its message does: the person's note on what should change writes every message of the approach again with it, both variants, for the 100 people found. What the notes teach is saved as the sequence's own learnings when the approach is used (choose_first_sequence_approach is the page's Use this approach); asking again with a goal drops the notes not used, unsaved. With discard_feedback it is the page's Discard feedback: the notes, what they teach and their rewrites go, and the approach reads as before its first note. Free, up to 20 notes.",
       "inputSchema": {
         "properties": {
-          "note": {
-            "description": "What to change, in the person's own words: shorter, mention our free trial, less formal. (minLength: 1; maxLength: 1000)",
-            "type": "string"
+          "approach": {
+            "description": "The approach, [1] to [3] as get_first_sequence numbers them. (minimum: 1; maximum: 3)",
+            "type": "integer"
           },
-          "person": {
-            "type": "integer",
-            "description": "The number get_first_sequence shows before the email: [1] is 1. (minimum: 1; maximum: 100; default: 1)"
+          "note": {
+            "type": "string",
+            "description": "What should change, in the person's own words: every message of the approach is written again with it. (maxLength: 1000; default: '')"
+          },
+          "discard_feedback": {
+            "type": "boolean",
+            "description": "Discard feedback instead: the approach's notes, what they teach and their rewrites go, and it reads as before its first note. Never with note. (default: False)"
           }
         },
         "required": [
-          "note"
+          "approach"
         ],
         "type": "object",
         "additionalProperties": false,
         "$defs": {}
       },
       "annotations": {
-        "title": "Give feedback on the first emails",
+        "title": "Rewrite the first sequence's messages",
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": false
@@ -4781,7 +5012,7 @@
     },
     {
       "name": "start_first_sequence_sending",
-      "description": "Start the workspace's first sequence sending (the one the setup wizard builds), once the person asks to start sending: the Continue with Google and start sending of the setup page's Connect your mailbox. Connects the mailbox of the person's own sign-in and sends to the people the credits cover, about 20 a weekday, without asking first; the rest are researched from the workspace's credits, priced before it runs. Refused before a first email is marked Looks good, after a failed setup, and once it has started. Sends from the Google account get_first_sequence names, or the linked one send_from names by its address. When the sign-in has not allowed mail yet, nothing sends and the answer gives the link where the person allows it, which starts it.",
+      "description": "Start the workspace's first sequence sending (the one the setup wizard builds), once the person asks to start sending: the Continue with Google and start sending of the setup page's Connect your mailbox. Connects the mailbox of the person's own sign-in and sends warm outreach to every person it found, about 20 a weekday, without asking first; the rest are researched as it sends, priced before it runs. Refused before an approach is built, after a failed setup, and once it has started. Sends from the Google account get_first_sequence names, or the linked one send_from names by its address. When the sign-in has not allowed mail yet, nothing sends and the answer gives the link where the person allows it, which starts it. Refused while people have no ICP fit score, unless start_without_icp_fit.",
       "inputSchema": {
         "properties": {
           "outlook": {
@@ -4795,6 +5026,14 @@
           "send_from": {
             "type": "string",
             "description": "The address of the person's Google account to send from, one of the linked accounts get_first_sequence lists. Left out, the one it says sends. (maxLength: 320; default: '')"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "True makes every check the start makes and says whom it would send to and what it would spend, and starts nothing: no card. Leave it false to start sending. (default: False)"
+          },
+          "start_without_icp_fit": {
+            "type": "boolean",
+            "description": "Only once the person chose to start with people not ICP fit scored. (default: False)"
           }
         },
         "type": "object",
@@ -4803,10 +5042,440 @@
         "$defs": {}
       },
       "annotations": {
-        "title": "Start the first sequence sending",
+        "title": "Start sending the first sequence",
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": true
+      }
+    },
+    {
+      "name": "rank_leads",
+      "description": "Score a lead search's people or companies on ICP fit, as Find leads' Only add Strong fits does: each is judged against the business context and given a band (Strong, Possible, Poor) with why, until goal good fits (Strong) are found, or only the first sample_size (at most 8) to try it. Reach for it when somebody asks for the best fits, the right people, a ranked or scored list, or 'find me 20 good fits among ...'. Run the free lead search first and pass the search and filters it printed, or a company scoring run's run_id in people_at_strong_companies_of. It charges 0.5 credits per one scored, only once judged, at most 5 per good fit asked for (a goal of 20 is at most 50 credits); someone scored before is reused free. With bring_when_done the good fits go to a table when it ends; with fill_as_found too, a new table is made at once and each Strong fit lands in it as found. It runs in the background: get_ranking_run follows it. With dry_run it quotes and starts nothing. Refused while ICP fit scoring is off (get_icp_ranking_setup) or with no business context; relay the refusal's own sentence word for word, never in other words. Not for scoring a table's rows: that is an ICP fit column (add_table_column).",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "enum": [
+              "people",
+              "companies",
+              "companies_hiring",
+              "similar_companies",
+              "people_posting_about",
+              "startup_launches",
+              "signal_people",
+              "signal_companies"
+            ],
+            "type": "string",
+            "description": "Which search to score: people, companies, companies_hiring, similar_companies, people_posting_about or startup_launches, the names a free lead search prints for attach_search_to_table, or a buying signal's people (signal_people) or companies (signal_companies), whose filters carry a signal_types row naming the signal. Leave empty with people_at_strong_companies_of."
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/FilterRow"
+            },
+            "description": "The search's filters, one row each, exactly as the free lead search printed them for attach_search_to_table (list_search_filters lists every one). (maxItems: 30)"
+          },
+          "people_at_strong_companies_of": {
+            "type": "string",
+            "description": "A company scoring run's run_id: score the people search at its Strong companies, with the buyer personas' titles, as find_people_at_strong_companies writes it. (default: '')"
+          },
+          "titles_add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With people_at_strong_companies_of: job titles to add to the personas'. (maxItems: 20)"
+          },
+          "titles_remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "With people_at_strong_companies_of: persona titles to leave out. (maxItems: 20)"
+          },
+          "goal": {
+            "type": "integer",
+            "description": "How many good fits (Strong) to find. It scores at most 5 per good fit asked for, so a goal of 20 charges at most 50 credits. Give goal or sample_size."
+          },
+          "sample_size": {
+            "type": "integer",
+            "description": "Score only the search's first rows, at most 8, to see how it judges before a full run (which reuses them at no charge). Give goal or sample_size."
+          },
+          "include_people_already_in_tables": {
+            "type": "boolean",
+            "description": "True scores people already in this workspace's tables too. (default: False)"
+          },
+          "bring_when_done": {
+            "type": "boolean",
+            "description": "True brings the good fits to a table when the scoring run ends: a new table named table_name (or after the search), or the end of table_id. (default: False)"
+          },
+          "include_possible": {
+            "type": "boolean",
+            "description": "With bring_when_done: bring the Possible fits too. (default: False)"
+          },
+          "table_id": {
+            "type": "string",
+            "description": "With bring_when_done: an existing table's id, from list_tables. (default: '')"
+          },
+          "table_name": {
+            "type": "string",
+            "description": "With bring_when_done: the new table's name, in the person's words. (maxLength: 255; default: '')"
+          },
+          "fill_as_found": {
+            "type": "boolean",
+            "description": "With bring_when_done: add each Strong fit to the table as it is found, rather than all at once when the run ends, as Find leads' 'Only add Strong fits' does. With no table_id the new table is made at once. (default: False)"
+          },
+          "enrichments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LeadEnrichmentOption"
+            },
+            "description": "With fill_as_found: the columns to fill on the rows brought (find_email, find_phone, enrich_contact, enrich_company). The ICP fit column comes anyway."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "True quotes the scoring run (its matches, the most it scores and charges) and starts nothing: no card. (default: False)"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "$defs": {
+          "FilterRow": {
+            "description": "One filter beyond a tool's own arguments: its name, and the parts of it that are set.",
+            "properties": {
+              "filter": {
+                "description": "Its name, as listed. (maxLength: 64)",
+                "type": "string"
+              },
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Values to match, any of them. (maxItems: 100)"
+              },
+              "exclude": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Values to leave out. (maxItems: 100)"
+              },
+              "min": {
+                "type": "number",
+                "description": "The least to accept."
+              },
+              "max": {
+                "type": "number",
+                "description": "The most to accept."
+              },
+              "value": {
+                "type": "string",
+                "description": "Yes or no, a day, a choice, a number or text; a growth window or a team. (maxLength: 255; default: '')"
+              }
+            },
+            "required": [
+              "filter",
+              "include",
+              "exclude",
+              "min",
+              "max",
+              "value"
+            ],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "LeadEnrichmentOption": {
+            "enum": [
+              "find_email",
+              "find_phone",
+              "enrich_contact",
+              "enrich_company",
+              "score_icp_fit"
+            ],
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Score leads by ICP fit",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_ranking_run",
+      "description": "Read a scoring run: its status in a word and a sentence, its counts (scored, Strong, Possible, Poor, reused, couldn't be checked), what it charged against the most it can, and the best ten so far. wait_seconds (up to 20) reads it again while it runs before answering. Free, changes nothing.",
+      "inputSchema": {
+        "properties": {
+          "run_id": {
+            "description": "The scoring run's run_id, from list_ranking_runs or rank_leads.",
+            "type": "string"
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "description": "Up to 20 seconds to wait while it is still running, reading it again, before answering. 0 answers at once. (minimum: 0; maximum: 20; default: 0)"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Read a scoring run",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "bring_ranked_to_table",
+      "description": "Bring a scoring run's Strong fits (and Possible with include_possible, and anyone marked Add anyway) to a table: a new one (table_name, or named after the search) or the end of table_id. Each row comes with its ICP fit verdict, free; someone already there is not added twice. People and company rows are free; rows of searches whose rows are paid are charged their row price. A scoring run still going brings the good fits so far. dry_run counts and prices it.",
+      "inputSchema": {
+        "properties": {
+          "run_id": {
+            "description": "The scoring run's run_id, from list_ranking_runs or rank_leads.",
+            "type": "string"
+          },
+          "include_possible": {
+            "type": "boolean",
+            "description": "True brings Possible fits too. (default: False)"
+          },
+          "table_id": {
+            "type": "string",
+            "description": "An existing table's id, from list_tables: people for a people scoring run, companies for a company scoring run. Leave empty for a new table. (default: '')"
+          },
+          "table_name": {
+            "type": "string",
+            "description": "The new table's name, in the person's words; empty names it after the search. (maxLength: 255; default: '')"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "True counts what it would add and what it would cost, and adds nothing. (default: False)"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Put scored leads in a table",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "suggest_sequence_approaches",
+      "description": "Suggest three approaches for a table's sequence on the Warm outreach template, as the Sequences page's New (New sequence) does, when the person wants approaches to choose from ('give me some angles'); build_sequence is for their own steps or a saved template. 20 people the channel reaches are sampled, a few facts looked up on the web for 5 of them, and each approach's every message written as a template in 2 variants. For some of the table's people only ('a new sequence for these rows'), send their record_ids, or a saved view's view_id: the sequence goes to them alone. Builds nothing. A draft_id alone waits for that draft's approaches, starting nothing; with the person's goal it reads the same people again for three new approaches; notes on approaches not built leave the cards, what they taught unsaved; with own, the person's approach in their words joins as [4]. A table already reading or showing approaches on that channel and template is not read again: the answer names that draft. Free, a few new reads a day; waits up to a minute.",
+      "inputSchema": {
+        "properties": {
+          "table_id": {
+            "type": "string",
+            "description": "The table the sequence goes to. Empty with draft_id and goal. (maxLength: 64; default: '')"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "linkedin",
+              "both"
+            ],
+            "description": "How it reaches them: email, linkedin, or both (Both: email and LinkedIn). (default: 'email')"
+          },
+          "record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only these rows of the table, by row id (up to 1000): a new sequence for the rows the person picked. Saved as a view of the table, and the sequence goes to them only. Until launch, rows added to it later (add_contacts_to_sequence) join too. Empty for the whole table. (maxItems: 1000)"
+          },
+          "view_id": {
+            "type": "string",
+            "description": "Or only the rows of one saved view of the table (list_table_views): rows the view gains join until launch, and none after it. Not with record_ids. (maxLength: 64; default: '')"
+          },
+          "draft_id": {
+            "type": "string",
+            "description": "A draft showing its approaches, to read again for goal. (maxLength: 64; default: '')"
+          },
+          "goal": {
+            "type": "string",
+            "description": "The person's own goal in their words; three new approaches serve it. (maxLength: 500; default: '')"
+          },
+          "template_key": {
+            "type": "string",
+            "description": "With table_id: the template named on New, Warm outreach (key free_pilot). (maxLength: 64; default: '')"
+          },
+          "own": {
+            "type": "string",
+            "description": "With draft_id, on a draft whose approaches are labelled (Recommended, Second best, Bold idea): the person's own approach in their words, added as [4]. A new one replaces it."
+          }
+        },
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Suggest approaches for a sequence",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "read_sequence_approaches",
+      "description": "Read a New sequence draft, waiting up to a minute while its people are read: its three approaches, with the person's own joining them as [4] where they described one, or the sequence built from one. With an approach (1 to 4), every message of it, variant A or B, as one sample contact reads it, from the sender the sequence will use. By table_id, the table's newest open draft and who each channel could start there, as Launch counts them. Free.",
+      "inputSchema": {
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "description": "The draft, as suggest answered it; or give the table_id instead. (maxLength: 64; default: '')"
+          },
+          "table_id": {
+            "type": "string",
+            "description": "Instead of a draft_id: the table's newest draft, and its reach. (maxLength: 64; default: '')"
+          },
+          "approach": {
+            "type": "integer",
+            "description": "1 to 4 (4: the person's own): every message of that approach; 0: the draft. (minimum: 0; maximum: 4; default: 0)"
+          },
+          "contact": {
+            "type": "integer",
+            "description": "The sample contact shown, as the answer numbers them. (minimum: 1; maximum: 20; default: 1)"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B"
+            ],
+            "description": "Which of the 2 variants: A or B. (default: 'A')"
+          }
+        },
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Read the approaches",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "build_sequence_from_approach",
+      "description": "Build one approach of a New sequence draft as a draft sequence, as Use this approach does: its steps, every message in variants A and B on an even split, the table as its audience, sender_profile_id as its sender. What the notes on that approach teach (rewrite_sequence_approach) is saved as the sequence's own learnings. Free; nothing sends before launch_sequence, and facts are looked up per contact only at Launch.",
+      "inputSchema": {
+        "properties": {
+          "draft_id": {
+            "description": "The draft showing its approaches. (maxLength: 64)",
+            "type": "string"
+          },
+          "approach": {
+            "description": "The approach to build, 1 to 3, or 4 for the person's own. (minimum: 1; maximum: 4)",
+            "type": "integer"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The person's IANA timezone, for weekday hours; else the sender's. (maxLength: 64; default: '')"
+          },
+          "sender_profile_id": {
+            "type": "string",
+            "description": "The sender's id from list_senders, as From picks it. Empty: the only sender, or none yet. (maxLength: 64; default: '')"
+          },
+          "folder": {
+            "type": "string",
+            "description": "A sequence folder to file it in (name, path Events / 2026, or id). (maxLength: 600; default: '')"
+          }
+        },
+        "required": [
+          "draft_id",
+          "approach"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Build a sequence from an approach",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rewrite_sequence_approach",
+      "description": "Give feedback on one approach of a New sequence draft, as Write a draft's Feedback column does: the person's note on what should change writes every message of the approach again with it, both variants, for everyone the sequence reaches, waiting up to a minute for the new words. What the notes teach is saved as the sequence's own learnings when the approach is built (build_sequence_from_approach is the page's Use this approach). With discard_feedback it is the page's Discard feedback: the notes, what they teach and their rewrites go, and the approach reads as before its first note. Asking again with a goal drops the notes not built, unsaved. Free, up to 20 notes a draft.",
+      "inputSchema": {
+        "properties": {
+          "draft_id": {
+            "description": "The draft showing its approaches. (maxLength: 64)",
+            "type": "string"
+          },
+          "approach": {
+            "description": "The approach, 1 to 3. (minimum: 1; maximum: 3)",
+            "type": "integer"
+          },
+          "note": {
+            "type": "string",
+            "description": "What should change, in the person's own words: every message of the approach is written again with it. (maxLength: 1000; default: '')"
+          },
+          "discard_feedback": {
+            "type": "boolean",
+            "description": "Discard feedback instead: the approach's notes, what they teach and their rewrites go, and it reads as before its first note. Never with note. (default: False)"
+          }
+        },
+        "required": [
+          "draft_id",
+          "approach"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Rewrite an approach's messages",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "undo_sequence_approach",
+      "description": "Undo a New sequence build, as Pick another approach does: its draft sequence is deleted for good and the approaches show again, the pick kept. Refused once launched. 'Undo the build' on the built sequence's own page means this, never delete_sequence; read_sequence_approaches with the sequence's table_id gives the draft_id.",
+      "inputSchema": {
+        "properties": {
+          "draft_id": {
+            "description": "The draft whose build to undo. (maxLength: 64)",
+            "type": "string"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "True: say what it deletes, deleting nothing. (default: False)"
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {}
+      },
+      "annotations": {
+        "title": "Undo the sequence build",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
       }
     }
   ]

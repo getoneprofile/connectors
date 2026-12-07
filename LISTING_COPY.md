@@ -6,30 +6,34 @@ The one source for every listing in this repo: Claude (`claude/`), ChatGPT (`cha
 
 Oneprofile. Always one word, lower-case "p".
 
-## Tagline (28 characters, fits ChatGPT's 30)
+## Where the wording comes from
 
-Find, enrich and reach leads
+The main hook is locked in oneprofile's `marketing/config/positioning.md` (CEO, 2026-11-30): the category line every listing carries is "Find buyers and reach them warm, with AI research", the one-liner is "Oneprofile finds 100 people who fit your business and researches each with AI. Then it sends warm outreach that converts 2 to 4x better than cold.", and the ChatGPT store subtitle is "Find and reach 100 buyers". Say "100" plainly, never "up to 100" or "as many as your credits cover". Store metadata says no price and no "free".
 
-Used as the ChatGPT short description (shown as the subtitle).
+## Tagline (25 characters, fits ChatGPT's 30)
 
-## Short description (96 characters, fits the Registry's 100)
+Find and reach 100 buyers
 
-Find prospects, research them, and run email and LinkedIn outreach in your Oneprofile workspace.
+Used as the ChatGPT short description (shown as the subtitle). It is positioning.md's ChatGPT store subtitle.
 
-Used for the Cursor and ChatGPT `description` fields, the Cursor marketplace entry and the Registry. Claude's `description` is the email-only variant: "Find prospects, research them, and run email outreach in your Oneprofile workspace."
+## Short description (80 characters, fits the Registry's 100)
 
-## Short description for Microsoft (68 characters, fits the manifest's 80)
+Find buyers and reach them warm, with AI research, in your Oneprofile workspace.
 
-Find, enrich and reach the right people in your Oneprofile workspace
+Used for the Cursor and ChatGPT `description` fields, the Cursor marketplace entry and the Registry. Claude's `description` is still the 1.2.2 email-only line, "Find prospects, research them, and run email outreach in your Oneprofile workspace.": `claude/` stays as submitted until Anthropic accepts v1.2.2 (`HELD` in `shared/build.py`), then takes this short description and positioning.md's Claude line ("Ask Claude to find 100 people who fit your business. Oneprofile researches each one and writes them warm emails.").
+
+## Short description for Microsoft (64 characters, fits the manifest's 80)
+
+Find buyers and reach them warm, with AI research, in Oneprofile
 
 ## Long description
 
 Replace `[App]` with Claude, ChatGPT, Copilot or Cursor's agent, and `[package]` with plugin or connector.
 
-> Oneprofile is a go-to-market workspace: you build lists of companies and people, fill them in with researched facts, and write to the ones worth writing to, by email and LinkedIn. This [package] lets [App] do that work in your Oneprofile workspace from a conversation.
+> Oneprofile finds 100 people who fit your business and researches each with AI. Then it sends warm outreach that converts 2 to 4x better than cold. This [package] lets [App] do that from a conversation, along with the rest of the work in your Oneprofile workspace: lists of companies and people, filled in with researched facts, and email and LinkedIn outreach to the ones worth writing to.
 >
 > What you can ask for:
-> - Set up your first sequence from your company website: Oneprofile suggests who to reach, finds up to 100 people, writes to as many as your credits cover, and starts sending once you connect your Google or Outlook mailbox.
+> - Set up your first sequence from your company website: Oneprofile suggests who to reach, finds 100 people who fit, researches each one with AI and writes three approaches to choose from, then starts sending from your Google or Outlook mailbox when you say so.
 > - Find people or companies by title, seniority, industry, size, location, technology or funding, or find companies that look like your best customers. Most searches are counted for free before anything is saved.
 > - Save the matches to a table, or bring in a pasted list, a file or records from a connected CRM such as HubSpot, Salesforce, Pipedrive or Attio, and send results back to your CRM or out as CSV.
 > - Fill in work emails, phone numbers and company details, or research each row with AI: fit against your ideal customer, company and person research, and personalized openers.
@@ -41,7 +45,7 @@ Replace `[App]` with Claude, ChatGPT, Copilot or Cursor's agent, and `[package]`
 >
 > Requirements: You need a Oneprofile account. A read-only connection can look things up; making changes spends your workspace's credits, and every new workspace starts with the free plan's 200 a month. Email sends from a connected Google Workspace or Microsoft 365 (Outlook) mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
 
-ChatGPT variant: OpenAI's metadata check asks listings to leave out pricing and plan offers. In the ChatGPT copy, the search bullet (the second) ends "Most searches are counted before anything is saved.", the reporting bullet ends "including replies, positive replies and bounces.", the credits sentence at the end of "How it works" is left out, capability 8 reads "Report on outreach results", and the requirements paragraph reads:
+ChatGPT variant: OpenAI's metadata check asks listings to leave out pricing and plan offers, and its listing carries no performance figure, so the first sentence ends "Then it sends warm outreach." In the ChatGPT copy, the search bullet (the second) ends "Most searches are counted before anything is saved.", the reporting bullet ends "including replies, positive replies and bounces.", the credits sentence at the end of "How it works" is left out, capability 8 reads "Report on outreach results", and the requirements paragraph reads:
 
 > Requirements: You need a Oneprofile account. When you connect, choose read only to let ChatGPT look things up without changing anything, or read and write. Email sends from a connected Google Workspace or Microsoft 365 (Outlook) mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
 

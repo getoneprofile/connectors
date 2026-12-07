@@ -1,6 +1,6 @@
 # Oneprofile for ChatGPT
 
-Oneprofile is a go-to-market workspace: you build lists of companies and people, fill them in with researched facts, and write to the ones worth writing to, by email and LinkedIn. This plugin connects ChatGPT to your Oneprofile workspace and teaches it the workflows that get good results there.
+Oneprofile finds 100 people who fit your business and researches each with AI. Then it sends warm outreach. It also builds lists of companies and people, fills them in with researched facts, and runs email and LinkedIn outreach to the ones worth writing to. This plugin connects ChatGPT to your Oneprofile workspace and teaches it the workflows that get good results there.
 
 It bundles two things:
 

@@ -41,6 +41,10 @@ Call the search. It answers with the number of matches and a sample of up to fiv
 
 Similar companies cost 5 credits a row and have no sample.
 
+### Only the best fits
+
+When the user asks for the best fits, a ranked list or "20 good fits among these", `rank_leads` scores the search's people or companies against the business context (Strong, Possible or Poor, with why) until it has found the number of Strong fits asked for. Pass the search and filters the free count printed. It charges per person scored, and `dry_run` quotes it first: give that price and wait for a go-ahead. It runs in the background: follow it with `get_ranking_run`, then `bring_ranked_to_table` saves the Strong fits to a table (`bring_when_done` on `rank_leads` does that when it ends).
+
 ## 4. Choose what to fill in
 
 Call `list_enrichment_options` for the search. It gives the price per row of each detail Oneprofile can fill in, whether it is available, and whether the table would already cover it.

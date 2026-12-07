@@ -22,7 +22,7 @@ STORES = {
         "cannot_buy": "Claude can't",
         "attached": "If they attached a spreadsheet or CSV, read",
         "give_csv": "Give it to the user as a file, or as a short table when it's small.",
-        "credits_note": " The free plan has 200 credits a month; what they reach is the number the answer gives.",
+        "credits_note": " Say it is free only when an answer says so; otherwise give the price the answer gives.",
         # Claude's directory refuses acting on LinkedIn through a person's browser session
         # (2026-11-24): Claude connections build and launch email steps only.
         "channels": "email",
@@ -35,7 +35,7 @@ STORES = {
         "cannot_buy": "This app can't",
         "attached": "If they attached a spreadsheet or CSV, read",
         "give_csv": "Give it to the user as a file, or as a short table when it's small.",
-        "credits_note": " What the credits reach is the number the answer gives.",
+        "credits_note": " Give the price the answer gives.",
         "channels": "email and LinkedIn",
         "step_columns": "Email steps need an email column, and LinkedIn steps need a LinkedIn URL column.",
         "more_steps": "To add LinkedIn steps or condition branches, use `edit_sequence_steps` after it.",
@@ -46,13 +46,17 @@ STORES = {
         "cannot_buy": "You can't",
         "attached": "If they attached a spreadsheet or CSV, or point to one in the workspace, read",
         "give_csv": "Save it as a `.csv` file in the workspace where the user asks, or show it as a short table when it's small.",
-        "credits_note": " The free plan has 200 credits a month; what they reach is the number the answer gives.",
+        "credits_note": " Say it is free only when an answer says so; otherwise give the price the answer gives.",
         "channels": "email and LinkedIn",
         "step_columns": "Email steps need an email column, and LinkedIn steps need a LinkedIn URL column.",
         "more_steps": "To add LinkedIn steps or condition branches, use `edit_sequence_steps` after it.",
         "connect_where": "Connecting a mailbox or a LinkedIn account happens in Oneprofile.",
     },
 }
+#: Stores whose package stays as submitted while a store reviews it: build.py neither writes
+#: nor checks them. Claude: v1.2.2 (096d41b) waits for an Anthropic reviewer, and nothing in
+#: claude/ changes until Anthropic accepts it (Utku, 2026-12-06). Empty it then and rebuild.
+HELD: set[str] = {"claude"}
 #: Backticked words in a skill that are arguments, values or columns, never tools.
 NOT_TOOLS = re.compile(r"`([a-z]+(?:_[a-z]+)+)`")
 
@@ -115,6 +119,8 @@ def main() -> int:
         for word in re.findall(r"\b(?:run_(?:read|change|send_or_remove)_tool|describe_tool|list_\w+_tools)\b", text):
             problems.append(f"{source.name} names {word}")
         for store, words in STORES.items():
+            if store in HELD:
+                continue
             target = ROOT / store / "skills" / source.stem / "SKILL.md"
             body = rendered(text, words)
             if check:

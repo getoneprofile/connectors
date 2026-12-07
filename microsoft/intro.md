@@ -1,6 +1,6 @@
 # Oneprofile
 
-Oneprofile is a go-to-market workspace: you build lists of companies and people, fill them in with researched facts, and write to the ones worth writing to, by email and LinkedIn. The Oneprofile MCP server lets Copilot do that work from a conversation. It finds leads, researches them, runs outreach and works through the replies, in your Oneprofile workspace.
+Oneprofile finds 100 people who fit your business and researches each with AI. Then it sends warm outreach that converts 2 to 4x better than cold. It also builds lists of companies and people, fills them in with researched facts, and runs email and LinkedIn outreach to the ones worth writing to. The Oneprofile MCP server lets Copilot do that work from a conversation, in your Oneprofile workspace: find leads, research them, run outreach and work through the replies.
 
 ## Publisher: Oneprofile
 
@@ -27,6 +27,7 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `get_table` | Read a table |
 | `read_table_rows` | Read table rows |
 | `list_table_views` | List the views |
+| `get_table_row_copy` | Read a row copy |
 | `list_table_runs` | Read the table runs |
 | `list_enrichment_catalog` | Read the enrichment catalog |
 | `get_sequence` | Read the sequence |
@@ -55,6 +56,9 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `search_playbooks` | Check outreach guidance |
 | `read_playbook` | Read outreach guidance |
 | `get_first_sequence` | Read the first sequence |
+| `show_first_sequence_steps` | Read every step |
+| `get_ranking_run` | Read a scoring run |
+| `read_sequence_approaches` | Read the approaches |
 
 ### Changes the workspace
 
@@ -66,13 +70,17 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `create_table` | Create a table |
 | `add_table_column` | Add a column |
 | `build_sequence` | Build a sequence |
+| `cancel_launch` | Cancel a launch |
 | `pause_sequence` | Pause a sequence |
 | `find_missing_emails` | Find missing work emails |
+| `score_sequence_icp_fit` | Score a sequence's ICP fit |
 | `create_table_from_connected_tool` | Create a table from a connected tool |
 | `add_export_column` | Add an export column |
 | `draft_reply` | Draft a reply |
-| `approve_first_sequence_emails` | Looks good: the first emails |
-| `show_first_sequence_steps` | Write every step |
+| `rank_leads` | Score leads by ICP fit |
+| `bring_ranked_to_table` | Put scored leads in a table |
+| `suggest_sequence_approaches` | Suggest approaches for a sequence |
+| `build_sequence_from_approach` | Build a sequence from an approach |
 
 ### Can send, remove or overwrite
 
@@ -105,9 +113,11 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `reshape_first_sequence_audience` | Change the first sequence's region or company size |
 | `choose_first_sequence_business_line` | Choose what the first sequence sells |
 | `set_first_sequence_sender` | Sign the first sequence's emails |
-| `edit_first_sequence_email` | Edit a first email |
-| `give_first_sequence_feedback` | Give feedback on the first emails |
-| `start_first_sequence_sending` | Start the first sequence sending |
+| `choose_first_sequence_approach` | Choose the first sequence's approach |
+| `rewrite_first_sequence_approach` | Rewrite the first sequence's messages |
+| `start_first_sequence_sending` | Start sending the first sequence |
+| `rewrite_sequence_approach` | Rewrite an approach's messages |
+| `undo_sequence_approach` | Undo the sequence build |
 
 ## Obtaining credentials
 
