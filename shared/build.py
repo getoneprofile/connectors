@@ -29,6 +29,15 @@ STORES = {
         "step_columns": "Email steps need an email column. Sequences from Claude send by email only: LinkedIn steps are added in Oneprofile itself.",
         "more_steps": "To add condition branches, use `edit_sequence_steps` after it.",
         "connect_where": "Connecting a mailbox happens in Oneprofile.",
+        # Claude's directory policy refuses web addresses, email addresses, links that aren't
+        # plain [text](target) and the word "download" in a skill (2026-12-09, on ca5a455).
+        "csv_ask": "or export a table as CSV",
+        "tables_page": "the Tables page in Oneprofile",
+        "file_types": "CSV and Excel files",
+        "csv_heading": "Export a table as CSV",
+        "mailbox_named": "Maya's mailbox",
+        "mailbox": "Maya's mailbox",
+        "open_link": "Open it in Oneprofile with the link the answer gives.",
     },
     "chatgpt": {
         "server": "Oneprofile app",
@@ -40,6 +49,13 @@ STORES = {
         "step_columns": "Email steps need an email column, and LinkedIn steps need a LinkedIn URL column.",
         "more_steps": "To add LinkedIn steps or condition branches, use `edit_sequence_steps` after it.",
         "connect_where": "Connecting a mailbox or a LinkedIn account happens in Oneprofile.",
+        "csv_ask": "or download a table",
+        "tables_page": "the [Tables page](https://app.getoneprofile.ai/tables)",
+        "file_types": "CSV and `.xlsx`",
+        "csv_heading": "Download a table",
+        "mailbox_named": "Mailbox maya@outreach.example.com",
+        "mailbox": "maya@outreach.example.com",
+        "open_link": "[Open in Oneprofile](…)",
     },
     "cursor": {
         "server": "Oneprofile MCP server",
@@ -51,12 +67,18 @@ STORES = {
         "step_columns": "Email steps need an email column, and LinkedIn steps need a LinkedIn URL column.",
         "more_steps": "To add LinkedIn steps or condition branches, use `edit_sequence_steps` after it.",
         "connect_where": "Connecting a mailbox or a LinkedIn account happens in Oneprofile.",
+        "csv_ask": "or download a table",
+        "tables_page": "the [Tables page](https://app.getoneprofile.ai/tables)",
+        "file_types": "CSV and `.xlsx`",
+        "csv_heading": "Download a table",
+        "mailbox_named": "Mailbox maya@outreach.example.com",
+        "mailbox": "maya@outreach.example.com",
+        "open_link": "[Open in Oneprofile](…)",
     },
 }
 #: Stores whose package stays as submitted while a store reviews it: build.py neither writes
-#: nor checks them. Claude: v1.2.2 (096d41b) waits for an Anthropic reviewer, and nothing in
-#: claude/ changes until Anthropic accepts it (Utku, 2026-12-06). Empty it then and rebuild.
-HELD: set[str] = {"claude"}
+#: nor checks them.
+HELD: set[str] = set()
 #: Backticked words in a skill that are arguments, values or columns, never tools.
 NOT_TOOLS = re.compile(r"`([a-z]+(?:_[a-z]+)+)`")
 

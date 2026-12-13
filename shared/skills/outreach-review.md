@@ -52,12 +52,12 @@ Lead with what matters, keep it short, and link each sequence with the link the 
 >
 > **Needs attention**
 > - 3 replies wait on you in the inbox, and 2 AI drafts wait for approval
-> - Mailbox maya@outreach.example.com bounces 6.8%, above the health threshold
+> - {{mailbox_named}} bounces 6.8%, above the health threshold
 >
 > **Credits**: [N] left.
 >
 > **Suggested next steps**
-> 1. Pause maya@outreach.example.com and check its health
+> 1. Pause {{mailbox}} and check its health
 > 2. Rewrite the Agency founders opener: the replies say it reads as generic
 > 3. Answer the 3 waiting replies (I can draft them)
 

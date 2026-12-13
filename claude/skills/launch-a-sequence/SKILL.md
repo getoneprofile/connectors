@@ -27,12 +27,15 @@ To write to only part of a table, use a saved view (`list_table_views`) or speci
 
 ## 3. Build the draft
 
-Call `build_sequence` with:
+There are two ways to build it. Pick by what the user asked for.
+
+**Approaches to choose from** ("give me some angles", "write something warm", or no steps in mind): `suggest_sequence_approaches` with the `table_id` (and `record_ids` or `view_id` for part of it) samples the people, looks up a few facts about them, and writes three approaches on the Warm outreach template, every message in 2 variants. It is free and builds nothing. Show the approaches with `read_sequence_approaches`, which also shows every message of one as a sample contact reads it. A change the user asks for goes to `rewrite_sequence_approach` with their own words as `note`. When they pick one, `build_sequence_from_approach` builds it as a draft sequence; `undo_sequence_approach` deletes that draft and shows the approaches again.
+
+**Their own steps, voice or goal, or a saved template**: call `build_sequence` with:
 
 - `name`: unique in the workspace
 - `table_id`, and `view_id` when writing to only part of the table
 - `goal` and `voice`, in the user's words
-- `campaign`: leave it `none` unless the user asks for a campaign that introduces their company (`introduce_company`)
 - `senders`: leave it empty when the workspace has one sender, since it is assigned for you, or to choose later. List them with `list_senders`.
 - `steps`: leave it empty to keep the cadence every new sequence starts with: three emails the agent writes for each contact. Give steps only when the user specified the cadence, because what you give replaces the cadence whole.
 

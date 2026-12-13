@@ -20,7 +20,7 @@ Used as the ChatGPT short description (shown as the subtitle). It is positioning
 
 Find buyers and reach them warm, with AI research, in your Oneprofile workspace.
 
-Used for the Cursor and ChatGPT `description` fields, the Cursor marketplace entry and the Registry. Claude's `description` is still the 1.2.2 email-only line, "Find prospects, research them, and run email outreach in your Oneprofile workspace.": `claude/` stays as submitted until Anthropic accepts v1.2.2 (`HELD` in `shared/build.py`), then takes this short description and positioning.md's Claude line ("Ask Claude to find 100 people who fit your business. Oneprofile researches each one and writes them warm emails.").
+Used for the Cursor and ChatGPT `description` fields, the Cursor marketplace entry and the Registry. Claude's `description` takes it too (1.2.3), and the Claude README opens with positioning.md's Claude line ("Ask Claude to find 100 people who fit your business. Oneprofile researches each one and writes them warm emails."). Claude's skills leave out web addresses, email addresses, non-plain links and the word "download", which its directory policy refuses (the Claude words in `shared/build.py`).
 
 ## Short description for Microsoft (64 characters, fits the manifest's 80)
 

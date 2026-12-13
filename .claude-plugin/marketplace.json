@@ -1,6 +1,6 @@
 {
   "name": "oneprofile",
-  "description": "Find prospects, research them, and run email outreach in your Oneprofile workspace.",
+  "description": "Find buyers and reach them warm, with AI research, in your Oneprofile workspace.",
   "owner": {
     "name": "Oneprofile",
     "email": "support@getoneprofile.ai",
@@ -10,7 +10,7 @@
     {
       "name": "oneprofile",
       "source": "./claude",
-      "description": "Find prospects, research them, and run email outreach in your Oneprofile workspace.",
+      "description": "Find buyers and reach them warm, with AI research, in your Oneprofile workspace.",
       "category": "sales"
     }
   ]

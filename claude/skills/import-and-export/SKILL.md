@@ -1,6 +1,6 @@
 ---
 name: import-and-export
-description: Move lists in and out of Oneprofile. Bring rows pasted into the chat, a CSV or spreadsheet, or contacts and companies from a connected tool such as a CRM (HubSpot, Salesforce, Pipedrive, Attio and others) into a Oneprofile table, and send a table's rows back to a CRM or out as CSV. Use when the user says import, upload, paste this list, bring in my contacts or accounts, sync from their CRM, push or export to their CRM, or download a table.
+description: Move lists in and out of Oneprofile. Bring rows pasted into the chat, a CSV or spreadsheet, or contacts and companies from a connected tool such as a CRM (HubSpot, Salesforce, Pipedrive, Attio and others) into a Oneprofile table, and send a table's rows back to a CRM or out as CSV. Use when the user says import, upload, paste this list, bring in my contacts or accounts, sync from their CRM, push or export to their CRM, or export a table as CSV.
 ---
 
 # Import and export
@@ -21,7 +21,7 @@ Every tool named here is on the Oneprofile connector's list under its own name. 
 4. Call `create_table` with a name in the user's words.
 5. Check it with `get_table` and a few rows from `read_table_rows`, then say how many rows and columns landed.
 
-**More than 200 rows**: `create_table` refuses them. Point the user to **Import from file** on the [Tables page](https://app.getoneprofile.ai/tables). It takes CSV and `.xlsx` up to 50 MB, with as many rows as your plan holds, and types each column. Offer to load the first 200 rows now if they want to try the workflow first. Don't split a list across several tables unless they ask.
+**More than 200 rows**: `create_table` refuses them. Point the user to **Import from file** on the Tables page in Oneprofile. It takes CSV and Excel files up to 50 MB, with as many rows as your plan holds, and types each column. Offer to load the first 200 rows now if they want to try the workflow first. Don't split a list across several tables unless they ask.
 
 ## Bring in records from a connected tool
 
@@ -44,7 +44,7 @@ The export column alone sends nothing. Running it is what writes into the CRM.
 4. Only after the user agrees, run that column with `run_table_column`. Start with `scope: "first_n"` on a few rows, check them, then run the rest.
 5. `get_export_column_summary`: report how many records were created, updated or failed.
 
-## Download a table
+## Export a table as CSV
 
 `export_table_to_csv` returns the table as CSV text. Give it to the user as a file, or as a short table when it's small.
 

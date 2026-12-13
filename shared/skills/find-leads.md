@@ -89,7 +89,7 @@ After the user agrees:
 
 > Price: [the price line the tool returned].
 >
-> Created **UK fintech RevOps** with 100 people (12 skipped, already in your tables). Work emails are filling in now. [Open in Oneprofile](…)
+> Created **UK fintech RevOps** with 100 people (12 skipped, already in your tables). Work emails are filling in now. {{open_link}}
 >
 > Next I can score each company against your ideal customer, or build a sequence to them.
 

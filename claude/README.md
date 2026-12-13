@@ -1,6 +1,6 @@
 # Oneprofile for Claude
 
-Oneprofile is a go-to-market workspace: you build lists of companies and people, fill them in with researched facts, and write to the ones worth writing to. This plugin connects Claude to your Oneprofile workspace and teaches it the workflows that get good results there, so you can find leads, research them, run outreach and work your replies from a conversation.
+Ask Claude to find 100 people who fit your business. Oneprofile researches each one and writes them warm emails. It also builds lists of companies and people, fills them in with researched facts, and runs email outreach to the ones worth writing to. This plugin connects Claude to your Oneprofile workspace and teaches it the workflows that get good results there, so you can find leads, research them, run outreach and work your replies from a conversation.
 
 It bundles two things:
 
