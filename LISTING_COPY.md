@@ -1,6 +1,6 @@
 # Oneprofile listing copy
 
-The one source for every listing in this repo: Claude (`claude/`), ChatGPT (`chatgpt/`), Cursor (`cursor/`, `.cursor-plugin/`), Microsoft 365 Copilot (`microsoft/`) and the MCP Registry (`registry/`). Change the wording here first, then copy it into each package and raise every package's version together.
+The one source for every listing in this repo: Claude (`claude/`), ChatGPT (`chatgpt/`), Microsoft 365 Copilot (`microsoft/`) and the MCP Registry (`registry/`). Change the wording here first, then copy it into each package and raise every package's version together.
 
 ## Name
 
@@ -20,7 +20,7 @@ Used as the ChatGPT short description (shown as the subtitle). It is positioning
 
 Find buyers and reach them warm, with AI research, in your Oneprofile workspace.
 
-Used for the Cursor and ChatGPT `description` fields, the Cursor marketplace entry and the Registry. Claude's `description` takes it too (1.2.3), and the Claude README opens with positioning.md's Claude line ("Ask Claude to find 100 people who fit your business. Oneprofile researches each one and writes them warm emails."). Claude's skills leave out web addresses, email addresses, non-plain links and the word "download", which its directory policy refuses (the Claude words in `shared/build.py`).
+Used for the ChatGPT `description` field and the Registry. Claude's `description` takes it too (1.2.3), and the Claude README opens with positioning.md's Claude line ("Ask Claude to find 100 people who fit your business. Oneprofile researches each one and writes them warm emails."). Claude's skills leave out web addresses, email addresses, non-plain links and the word "download", which its directory policy refuses (the Claude words in `shared/build.py`).
 
 ## Short description for Microsoft (64 characters, fits the manifest's 80)
 
@@ -28,7 +28,7 @@ Find buyers and reach them warm, with AI research, in Oneprofile
 
 ## Long description
 
-Replace `[App]` with Claude, ChatGPT, Copilot or Cursor's agent, and `[package]` with plugin or connector.
+Replace `[App]` with Claude, ChatGPT or Copilot, and `[package]` with plugin or connector.
 
 > Oneprofile finds 100 people who fit your business and researches each with AI. Then it sends warm outreach that converts 2 to 4x better than cold. This [package] lets [App] do that from a conversation, along with the rest of the work in your Oneprofile workspace: lists of companies and people, filled in with researched facts, and email and LinkedIn outreach to the ones worth writing to.
 >
@@ -109,14 +109,11 @@ The manifest's long description (`description.full`) is the long description abo
 
 sales, prospecting, lead-generation, enrichment, outreach, cold-email, crm, go-to-market
 
-Cursor also adds `oneprofile` and `mcp`, for its marketplace search.
-
 ## Categories
 
 | Platform | Category |
 | --- | --- |
 | ChatGPT | Business & Operations |
-| Cursor | integrations |
 | Microsoft (Partner Center) | Sales |
 
 ## Links

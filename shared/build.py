@@ -2,7 +2,7 @@
 """
 Write every store's skills from shared/skills, so a change is made once.
 
-  python3 shared/build.py          write claude/, chatgpt/ and cursor/ skills
+  python3 shared/build.py          write claude/ and chatgpt/ skills
   python3 shared/build.py --check  fail when one differs, or names a tool no app is listed
 
 {{name}} in a source is a store's own words (STORES). microsoft/mcptools.json is the
@@ -45,24 +45,6 @@ STORES = {
         "attached": "If they attached a spreadsheet or CSV, read",
         "give_csv": "Give it to the user as a file, or as a short table when it's small.",
         "credits_note": " Give the price the answer gives.",
-        "channels": "email and LinkedIn",
-        "step_columns": "Email steps need an email column, and LinkedIn steps need a LinkedIn URL column.",
-        "more_steps": "To add LinkedIn steps or condition branches, use `edit_sequence_steps` after it.",
-        "connect_where": "Connecting a mailbox or a LinkedIn account happens in Oneprofile.",
-        "csv_ask": "or download a table",
-        "tables_page": "the [Tables page](https://app.getoneprofile.ai/tables)",
-        "file_types": "CSV and `.xlsx`",
-        "csv_heading": "Download a table",
-        "mailbox_named": "Mailbox maya@outreach.example.com",
-        "mailbox": "maya@outreach.example.com",
-        "open_link": "[Open in Oneprofile](…)",
-    },
-    "cursor": {
-        "server": "Oneprofile MCP server",
-        "cannot_buy": "You can't",
-        "attached": "If they attached a spreadsheet or CSV, or point to one in the workspace, read",
-        "give_csv": "Save it as a `.csv` file in the workspace where the user asks, or show it as a short table when it's small.",
-        "credits_note": " Say it is free only when an answer says so; otherwise give the price the answer gives.",
         "channels": "email and LinkedIn",
         "step_columns": "Email steps need an email column, and LinkedIn steps need a LinkedIn URL column.",
         "more_steps": "To add LinkedIn steps or condition branches, use `edit_sequence_steps` after it.",
