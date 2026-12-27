@@ -35,9 +35,10 @@ Replace `[App]` with Claude, ChatGPT or Copilot, and `[package]` with plugin or 
 > What you can ask for:
 > - Set up your first sequence from your company website: Oneprofile suggests who to reach, finds 100 people who fit, researches each one with AI and writes three approaches to choose from, then starts sending from your Google or Outlook mailbox when you say so.
 > - Find people or companies by title, seniority, industry, size, location, technology or funding, or find companies that look like your best customers. Most searches are counted for free before anything is saved.
+> - Bring the accounts you already have, say who you sell to, and get the best people to contact at each one, with the reason and the proof.
 > - Save the matches to a table, or bring in a pasted list, a file or records from a connected CRM such as HubSpot, Salesforce, Pipedrive or Attio, and send results back to your CRM or out as CSV.
 > - Fill in work emails, phone numbers and company details, or research each row with AI: fit against your ideal customer, company and person research, and personalized openers.
-> - Build an email and LinkedIn sequence for a table, preview the messages it will send, and clear what blocks its launch.
+> - Build an email and LinkedIn sequence for a table, preview the messages it will send, and clear what blocks its launch. By default, each message the AI writes waits for your approval.
 > - Work through replies: summarize what came in, label conversations, and draft answers.
 > - Report how your outreach is doing, including replies, positive replies, bounces and credits left.
 >
@@ -49,12 +50,12 @@ ChatGPT variant: OpenAI's metadata check asks listings to leave out pricing and 
 
 > Requirements: You need a Oneprofile account. When you connect, choose read only to let ChatGPT look things up without changing anything, or read and write. Email sends from a connected Google Workspace or Microsoft 365 (Outlook) mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
 
-Claude variant (2026-11-24): Claude's directory refuses acting on LinkedIn through a person's browser session, so Claude connections build and launch email steps only. In Claude's copy (README, plugin.json, skills via `shared/build.py`), sequences are email sequences, and the README carries "Where contact data comes from" (sources, legal basis, removal address), which the directory requires.
+Claude variant (2026-11-24): Claude's directory refuses acting on LinkedIn through a person's browser session, so Claude connections build and launch email steps only. In Claude's copy (README, plugin.json, skills via `shared/build.py`), sequences are email sequences, the README shows three product screenshots from `claude/assets/screenshots/` (none with a real person's details in it) and carries "Where contact data comes from" (sources, legal basis, removal address), which the directory requires.
 
 ## Capabilities
 
 1. Set up your first sequence from your website
-2. Find people and companies that match your ideal customer
+2. Find people, companies and the right buyers at your accounts
 3. Save search results, pasted lists, files or CRM records to a table
 4. Fill in work emails, phone numbers and company details
 5. Research and score accounts with AI
@@ -93,7 +94,7 @@ Features (`description.features`):
 
 | Title | Description |
 | --- | --- |
-| Find and save leads | Search people and companies by title, industry, size or location, or find similar companies. Most count free first. |
+| Find and save leads | Search people and companies by title, industry, size or location, or find the buyers at accounts you already have. |
 | Enrich and research | Fill in work emails, phone numbers and company details, or research and score each account with AI. |
 | Run outreach and work replies | Build email and LinkedIn sequences, clear their launch checks, and summarize, label and answer replies. |
 

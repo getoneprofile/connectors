@@ -75,11 +75,18 @@ Right before launching, say in a few lines:
 - the steps and their timing
 - when the first messages go out
 - what it costs
+- what waits for them: on Smart approvals, the default, each message the AI writes waits in Tasks until someone says "don't ask again" for its step
 
 Then call `launch_sequence`. Pass on the price line and the link from its answer.
 
 - **Pause**: `pause_sequence`. No confirmation needed when the user asks.
 - **Resume**: `resume_sequence`. It sends again, so confirm first.
+
+### What asks before it sends
+
+`list_sequence_approvals` reads, for free, which steps and types of reply wait for a person and which send by themselves. Use it for "why does it keep asking me?" or "what sends on its own?".
+
+When the user says to stop asking about a step, `set_step_approval` with `dont_ask_again` lets its messages send without a person once the AI check passes them, the ones already waiting too. Say how many are waiting, and do it only when the user said so in so many words. `ask_again` turns the question back on.
 
 ### Example
 
@@ -89,10 +96,11 @@ Then call `launch_sequence`. Pass on the price line and the link from its answer
 > - 3 emails: day 0, day 3, day 7, each written per contact
 > - First emails go out today from 9:00, in each sender's own timezone
 > - Up to [N] credits, from the launch check
+> - Each message waits for your approval in Tasks before it sends
 >
 > Say "launch" and I'll start it.
 
 ## Next steps
 
-- Replies as they come in: the `triage-replies` skill
+- Messages waiting for approval, and replies as they come in: the `triage-replies` skill
 - How it is performing: the `outreach-review` skill

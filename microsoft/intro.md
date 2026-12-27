@@ -59,6 +59,8 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `show_first_sequence_steps` | Read every step |
 | `get_ranking_run` | Read a scoring run |
 | `read_sequence_approaches` | Read the approaches |
+| `list_sequence_approvals` | Read the sequence's approvals |
+| `get_buyer_search` | Read buyers |
 
 ### Changes the workspace
 
@@ -77,10 +79,12 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `create_table_from_connected_tool` | Create a table from a connected tool |
 | `add_export_column` | Add an export column |
 | `draft_reply` | Draft a reply |
+| `get_file_upload_link` | Get an upload link |
 | `rank_leads` | Score leads by ICP fit |
 | `bring_ranked_to_table` | Put scored leads in a table |
 | `suggest_sequence_approaches` | Suggest approaches for a sequence |
 | `build_sequence_from_approach` | Build a sequence from an approach |
+| `find_buyers` | Find buyers |
 
 ### Can send, remove or overwrite
 
@@ -118,6 +122,10 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `start_first_sequence_sending` | Start sending the first sequence |
 | `rewrite_sequence_approach` | Rewrite an approach's messages |
 | `undo_sequence_approach` | Undo the sequence build |
+| `set_step_approval` | Change whether a step asks first |
+| `add_reply_type` | Add a reply type |
+| `change_reply_type` | Change a reply type |
+| `preview_buyers` | Preview buyers |
 
 ## Obtaining credentials
 
