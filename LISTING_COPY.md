@@ -50,7 +50,7 @@ ChatGPT variant: OpenAI's metadata check asks listings to leave out pricing and 
 
 > Requirements: You need a Oneprofile account. When you connect, choose read only to let ChatGPT look things up without changing anything, or read and write. Email sends from a connected Google Workspace or Microsoft 365 (Outlook) mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
 
-Claude variant (2026-11-24): Claude's directory refuses acting on LinkedIn through a person's browser session, so Claude connections build and launch email steps only. In Claude's copy (README, plugin.json, skills via `shared/build.py`), sequences are email sequences, the README shows three product screenshots from `claude/assets/screenshots/` (none with a real person's details in it) and carries "Where contact data comes from" (sources, legal basis, removal address), which the directory requires.
+Claude variant (2026-11-24): Claude's directory refuses acting on LinkedIn through a person's browser session, so Claude connections build and launch email steps only. In Claude's copy (README, plugin.json, skills via `shared/build.py`), sequences are email sequences, the README carries "Where contact data comes from" (sources, legal basis, removal address), which the directory requires. Images: an update must keep every image in `claude/` exactly as in the live version, `assets/icon.png` included, or its policy check refuses it (2026-12-26, 48cd181). A new logo goes in the portal, under Listing, and screenshots need an appeal.
 
 ## Capabilities
 
