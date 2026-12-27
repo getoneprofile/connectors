@@ -3,7 +3,7 @@
   "name": "ai.getoneprofile/oneprofile",
   "title": "Oneprofile",
   "description": "Find buyers and reach them warm, with AI research, in your Oneprofile workspace.",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "websiteUrl": "https://www.getoneprofile.ai",
   "repository": {
     "url": "https://github.com/getoneprofile/connectors",

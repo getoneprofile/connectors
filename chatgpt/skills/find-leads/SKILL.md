@@ -1,6 +1,6 @@
 ---
 name: find-leads
-description: Find people or companies who match a description and save them to a Oneprofile table. Use when the user asks to find leads, prospects, accounts or contacts, build a prospect or target list, search by job title, seniority, department, industry, company size, location, technology or funding, or find companies similar to ones they already sell to.
+description: Find people or companies who match a description, or the right buyers at companies the user already has, and save them to a Oneprofile table. Use when the user asks to find leads, prospects, accounts or contacts, who to talk to at a list of accounts, build a prospect or target list, search by job title, seniority, department, industry, company size, location, technology or funding, or find companies similar to ones they already sell to.
 ---
 
 # Find leads
@@ -28,6 +28,7 @@ When the user wants advice on who to target rather than a specific search, call 
 | People by title, seniority, department, place, employer or past roles | `find_people` | `create_table_from_find_people` |
 | Companies by industry, headcount, location, technology, funding or a new executive | `find_companies` | `create_table_from_find_companies` |
 | Companies like up to ten domains they name | `find_similar_companies` | `create_table_from_similar_companies` |
+| The right people at companies they already have | `preview_buyers` | `find_buyers` |
 
 To see every filter a search accepts, call `list_search_filters` with that search. Other searches (open roles, local businesses, buying signals, social posts) are on the Find leads page in Oneprofile: tell the user they run there.
 
@@ -41,9 +42,27 @@ Call the search. It answers with the number of matches and a sample of up to fiv
 
 Similar companies cost 5 credits a row and have no sample.
 
+**People by funding round** ("heads of sales at Series B companies"): `find_people` has no round filter. Offer the user the two ways and let them pick:
+
+- Now, for free: `find_people` with a headcount range and the `company_funding_amount` or `company_funded_after` filter, which comes close to a stage. Say it is an approximation.
+- Exact: `find_companies` by round, save those companies to a table for the price quoted, then `find_people` with the `company_table` filter on it.
+
+Never check companies' rounds one by one on the web, and never name a round from memory.
+
 ### Only the best fits
 
 When the user asks for the best fits, a ranked list or "20 good fits among these", `rank_leads` scores the search's people or companies against the business context (Strong, Possible or Poor, with why) until it has found the number of Strong fits asked for. Pass the search and filters the free count printed. It charges per person scored, and `dry_run` quotes it first: give that price and wait for a go-ahead. It runs in the background: follow it with `get_ranking_run`, then `bring_ranked_to_table` saves the Strong fits to a table (`bring_when_done` on `rank_leads` does that when it ends).
+
+### Buyers at companies they already have
+
+When the user has accounts and asks who to contact there ("find the buyers at these companies", "who should I talk to at Acme"):
+
+1. `preview_buyers` with `companies` (or `companies_table_id` for a table) and `who` in the user's own words, best first. It starts a search and looks at one company, for free, up to 20 companies a day.
+2. `get_buyer_search` with the `search_id` and `wait_seconds` shows who fits there, each Strong or Possible, with the reason and the proof. Show it, and change `who` with `preview_buyers` and the same `search_id` until the user is happy.
+3. `find_buyers` with `dry_run: true` gives the price for every company. Each person added costs credits, and looking is not charged. Give that price and wait for a go-ahead.
+4. `find_buyers` adds them to a table in the background. Follow it with `get_buyer_search` and its `run_id`.
+
+This path has its own price and saves its own table, so skip sections 4 and 5 below.
 
 ## 4. Choose what to fill in
 
@@ -81,7 +100,7 @@ A people table has no company size or revenue column, even when those were filte
 
 ### Example
 
-> Found 1,240 heads of RevOps at Series A and B fintech companies in the UK. The sample has Heads of Revenue Operations at Northwind Pay, Ledgerly and Fernbank.
+> Found 1,240 heads of RevOps at UK fintech companies with 50 to 500 employees. The sample has Heads of Revenue Operations at Northwind Pay, Ledgerly and Fernbank.
 >
 > To save the first 100 with work emails: up to [100 × the per-row price from `list_enrichment_options`] credits, charged only for the emails found. Shall I go ahead?
 

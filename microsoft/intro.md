@@ -59,6 +59,8 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `show_first_sequence_steps` | Read every step |
 | `get_ranking_run` | Read a scoring run |
 | `read_sequence_approaches` | Read the approaches |
+| `list_sequence_approvals` | Read the sequence's approvals |
+| `get_buyer_search` | Read buyers |
 
 ### Changes the workspace
 
@@ -77,10 +79,12 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `create_table_from_connected_tool` | Create a table from a connected tool |
 | `add_export_column` | Add an export column |
 | `draft_reply` | Draft a reply |
+| `get_file_upload_link` | Get an upload link |
 | `rank_leads` | Score leads by ICP fit |
 | `bring_ranked_to_table` | Put scored leads in a table |
 | `suggest_sequence_approaches` | Suggest approaches for a sequence |
 | `build_sequence_from_approach` | Build a sequence from an approach |
+| `find_buyers` | Find buyers |
 
 ### Can send, remove or overwrite
 
@@ -118,6 +122,10 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `start_first_sequence_sending` | Start sending the first sequence |
 | `rewrite_sequence_approach` | Rewrite an approach's messages |
 | `undo_sequence_approach` | Undo the sequence build |
+| `set_step_approval` | Change whether a step asks first |
+| `add_reply_type` | Add a reply type |
+| `change_reply_type` | Change a reply type |
+| `preview_buyers` | Preview buyers |
 
 ## Obtaining credentials
 
@@ -127,7 +135,7 @@ Sign-in is OAuth 2.1, using the authorization code flow with PKCE. When you conn
 
 1. Add the Oneprofile connector to your agent, or turn it on where your organization makes it available.
 2. Sign in when asked, pick a workspace and choose the access to give.
-3. Ask in your own words, such as "set up my first sequence from my website", "find heads of RevOps at Series B fintech companies in London", "find work emails for the people in my newest table" or "what replies came in this week, and who is interested?".
+3. Ask in your own words, such as "set up my first sequence from my website", "find heads of RevOps at UK software companies with 50 to 500 employees", "find work emails for the people in my newest table" or "what replies came in this week, and who is interested?".
 
 Searching, counting search matches and reading your workspace are free. Creating a table from a search, running enrichment or research columns, and launching sequences spend Oneprofile credits from your workspace balance.
 

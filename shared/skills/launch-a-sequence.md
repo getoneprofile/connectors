@@ -1,6 +1,6 @@
 ---
 name: launch-a-sequence
-description: Turn a Oneprofile table into an {{channels}} outreach sequence, show the messages it will send, clear its launch checks and launch it when the user says so. Use when the user asks to write a cold email campaign, set up outreach or follow-ups to a list, build, edit or tailor a sequence, change its steps, voice or goal, pick senders, preview messages, find out what blocks a launch, or launch, pause or resume a sequence.
+description: Turn a Oneprofile table into an {{channels}} outreach sequence, show the messages it will send, clear its launch checks and launch it when the user says so. Use when the user asks to write a cold email campaign, set up outreach or follow-ups to a list, build, edit or tailor a sequence, change its steps, voice or goal, pick senders, preview messages, find out what blocks a launch, ask why messages wait for approval or how to be asked less, or launch, pause or resume a sequence.
 ---
 
 # Launch a sequence
@@ -75,11 +75,18 @@ Right before launching, say in a few lines:
 - the steps and their timing
 - when the first messages go out
 - what it costs
+- what waits for them: on Smart approvals, the default, each message the AI writes waits in Tasks until someone says "don't ask again" for its step
 
 Then call `launch_sequence`. Pass on the price line and the link from its answer.
 
 - **Pause**: `pause_sequence`. No confirmation needed when the user asks.
 - **Resume**: `resume_sequence`. It sends again, so confirm first.
+
+### What asks before it sends
+
+`list_sequence_approvals` reads, for free, which steps and types of reply wait for a person and which send by themselves. Use it for "why does it keep asking me?" or "what sends on its own?". It counts approvals in a row, but nothing switches by itself: a step or type of reply keeps asking until someone says "don't ask again" for it.
+
+When the user says to stop asking about a step, `set_step_approval` with `dont_ask_again` lets its messages send without a person once the AI check passes them, the ones already waiting too. Say how many are waiting, and do it only when the user said so in so many words. `ask_again` turns the question back on. For a type of reply, it is `change_reply_type` with `asking`. Offer that before the setting `always`, which also skips the AI check.
 
 ### Example
 
@@ -89,10 +96,11 @@ Then call `launch_sequence`. Pass on the price line and the link from its answer
 > - 3 emails: day 0, day 3, day 7, each written per contact
 > - First emails go out today from 9:00, in each sender's own timezone
 > - Up to [N] credits, from the launch check
+> - Each message waits for your approval in Tasks before it sends
 >
 > Say "launch" and I'll start it.
 
 ## Next steps
 
-- Replies as they come in: the `triage-replies` skill
+- Messages waiting for approval, and replies as they come in: the `triage-replies` skill
 - How it is performing: the `outreach-review` skill
