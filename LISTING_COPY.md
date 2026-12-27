@@ -68,7 +68,7 @@ Claude variant (2026-11-24): Claude's directory refuses acting on LinkedIn throu
 General:
 
 - Set up my first sequence from my website.
-- Find heads of RevOps at Series B fintech companies in London.
+- Find heads of RevOps at UK software companies with 50 to 500 employees.
 - Find work emails for the people in my newest table.
 - What replies came in this week, and who is interested?
 
@@ -77,7 +77,7 @@ One per skill:
 | Skill | Display name | Prompt |
 | --- | --- | --- |
 | `set-up-your-first-sequence` | Set up your first sequence | Set up my first sequence from my website. |
-| `find-leads` | Find leads | Find heads of RevOps at Series B fintech companies in London. |
+| `find-leads` | Find leads | Find heads of RevOps at UK software companies with 50 to 500 employees. |
 | `import-and-export` | Import and export | Turn this list of companies into a Oneprofile table. |
 | `enrich-a-table` | Enrich a table | Find work emails for the people in my newest table. |
 | `launch-a-sequence` | Launch a sequence | Build an email sequence to my UK fintech table. |

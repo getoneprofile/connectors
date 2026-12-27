@@ -42,6 +42,13 @@ Call the search. It answers with the number of matches and a sample of up to fiv
 
 Similar companies cost 5 credits a row and have no sample.
 
+**People by funding round** ("heads of sales at Series B companies"): `find_people` has no round filter. Offer the user the two ways and let them pick:
+
+- Now, for free: `find_people` with a headcount range and the `company_funding_amount` or `company_funded_after` filter, which comes close to a stage. Say it is an approximation.
+- Exact: `find_companies` by round, save those companies to a table for the price quoted, then `find_people` with the `company_table` filter on it.
+
+Never check companies' rounds one by one on the web, and never name a round from memory.
+
 ### Only the best fits
 
 When the user asks for the best fits, a ranked list or "20 good fits among these", `rank_leads` scores the search's people or companies against the business context (Strong, Possible or Poor, with why) until it has found the number of Strong fits asked for. Pass the search and filters the free count printed. It charges per person scored, and `dry_run` quotes it first: give that price and wait for a go-ahead. It runs in the background: follow it with `get_ranking_run`, then `bring_ranked_to_table` saves the Strong fits to a table (`bring_when_done` on `rank_leads` does that when it ends).
@@ -93,7 +100,7 @@ A people table has no company size or revenue column, even when those were filte
 
 ### Example
 
-> Found 1,240 heads of RevOps at Series A and B fintech companies in the UK. The sample has Heads of Revenue Operations at Northwind Pay, Ledgerly and Fernbank.
+> Found 1,240 heads of RevOps at UK fintech companies with 50 to 500 employees. The sample has Heads of Revenue Operations at Northwind Pay, Ledgerly and Fernbank.
 >
 > To save the first 100 with work emails: up to [100 × the per-row price from `list_enrichment_options`] credits, charged only for the emails found. Shall I go ahead?
 

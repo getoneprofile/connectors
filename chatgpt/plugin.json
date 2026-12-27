@@ -45,7 +45,7 @@
         "termsOfServiceURL": "https://www.getoneprofile.ai/terms",
         "defaultPrompt": [
           "Set up my first sequence from my website.",
-          "Find heads of RevOps at Series B fintech companies in London.",
+          "Find heads of RevOps at UK software companies with 50 to 500 employees.",
           "Find work emails for the people in my newest table."
         ],
         "brandColor": "#1FB8B5",

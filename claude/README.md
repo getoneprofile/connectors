@@ -9,7 +9,7 @@ Ask Claude to find 100 people who fit your business. Oneprofile researches each 
 ## What you can ask Claude
 
 - "Set up my first sequence from my website."
-- "Find heads of RevOps at Series B fintech companies in London."
+- "Find heads of RevOps at UK software companies with 50 to 500 employees."
 - "Who should I contact at these 20 accounts?"
 - "Find work emails for the people in my newest table."
 - "What replies came in this week, and who is interested?"

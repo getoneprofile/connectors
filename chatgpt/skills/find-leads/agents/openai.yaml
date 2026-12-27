@@ -1,7 +1,7 @@
 interface:
   display_name: "Find leads"
   short_description: "Search and save leads"
-  default_prompt: "Find heads of RevOps at Series B fintech companies in London."
+  default_prompt: "Find heads of RevOps at UK software companies with 50 to 500 employees."
 dependencies:
   tools:
     - type: "mcp"

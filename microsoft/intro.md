@@ -135,7 +135,7 @@ Sign-in is OAuth 2.1, using the authorization code flow with PKCE. When you conn
 
 1. Add the Oneprofile connector to your agent, or turn it on where your organization makes it available.
 2. Sign in when asked, pick a workspace and choose the access to give.
-3. Ask in your own words, such as "set up my first sequence from my website", "find heads of RevOps at Series B fintech companies in London", "find work emails for the people in my newest table" or "what replies came in this week, and who is interested?".
+3. Ask in your own words, such as "set up my first sequence from my website", "find heads of RevOps at UK software companies with 50 to 500 employees", "find work emails for the people in my newest table" or "what replies came in this week, and who is interested?".
 
 Searching, counting search matches and reading your workspace are free. Creating a table from a search, running enrichment or research columns, and launching sequences spend Oneprofile credits from your workspace balance.
 
