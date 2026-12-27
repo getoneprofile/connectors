@@ -21,7 +21,7 @@
     "crm",
     "go-to-market"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.getoneprofile.ai/integrations/ai-apps",
   "supportUrl": "https://docs.getoneprofile.ai",
   "privacyPolicyUrl": "https://www.getoneprofile.ai/privacy-policy",
