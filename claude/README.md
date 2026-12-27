@@ -4,8 +4,6 @@
 
 Ask Claude to find 100 people who fit your business. Oneprofile researches each one and writes them warm emails. You choose who to reach and how to write to them, and your sequence starts only when you ask.
 
-![Three audiences Oneprofile suggests from a company website, each with its ideal customer profile, buyer persona and number of matches](./assets/screenshots/choose-who-to-reach.png)
-
 ## What you can ask Claude
 
 - "Set up my first sequence from my website."
@@ -24,13 +22,9 @@ Give Claude your company website. Oneprofile suggests who to reach, finds 100 pe
 
 Search people and companies by title, industry, size, location, technology or funding, and see the count before you save anything. Or bring the accounts you already have, say who you sell to, and get the best people at each one, with the reason and the proof.
 
-![Find buyers: a list of companies, and who to look for in your own words](./assets/screenshots/find-buyers.png)
-
 ### Writes to them, and helps you answer
 
 Turn a table into an email sequence, read the real messages before anything goes out, then sort the replies and draft answers. On the default setting, each message the AI writes waits for your approval until you tell that step to stop asking.
-
-![An email sequence in Oneprofile, with its steps, waits and results](./assets/screenshots/sequence.png)
 
 ## What's in the plugin
 
