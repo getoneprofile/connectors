@@ -4252,13 +4252,13 @@
     },
     {
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Run rows again"
       },
-      "description": "Run every computed column again on chosen rows, or only the cells that failed. Spends credits per cell. run_table_column runs only the column named. Runs in the background.",
+      "description": "Run every computed column again on chosen rows, or only the cells that failed. Export columns send again. Spends credits per cell. run_table_column runs only the column named. Runs in the background.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4384,11 +4384,11 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Copy or move rows to a table"
       },
-      "description": "Copy or move rows into another table or a new one. Matches columns by name and adds missing ones. Keeps duplicates. Spends credits only for run_columns. Runs in the background.",
+      "description": "Copy or move rows into another table or a new one. Matches columns by name and adds missing ones. Keeps duplicates. run_columns also runs those there, which spends credits. Runs in the background.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -11748,13 +11748,13 @@
     },
     {
       "annotations": {
-        "destructiveHint": true,
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
         "title": "Change conversations"
       },
-      "description": "Triage inbox conversations: read marks, snoozes and reminders, owners, a label on many, or a stop the AI misread. mark_conversations_done takes them out of the Inbox.",
+      "description": "Triage inbox conversations: read marks, snoozes and reminders, owners, or a label on many. mark_conversations_done takes them out of the Inbox.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -11764,10 +11764,9 @@
               "read",
               "snooze",
               "assign",
-              "label",
-              "undo_stop_request"
+              "label"
             ],
-            "description": "read: Marks them read or unread (thread_ids, mark_unread, dry_run)\nsnooze: Hides them until a set time, or cancels that (thread_ids, until, dry_run)\nassign: Gives them to a teammate, or takes the owner off. Emails nobody (thread_ids, owner, dry_run)\nlabel: Adds one label to many. A built-in one can start or drop AI replies (thread_ids, label, dry_run)\nundo_stop_request: Takes a misread person off Do not contact. Sends nothing (thread_id*, message_id*, dry_run)\n* required"
+            "description": "read: Marks them read or unread (thread_ids, mark_unread, dry_run)\nsnooze: Hides them until a set time, or cancels that (thread_ids, until, dry_run)\nassign: Gives them to a teammate, or takes the owner off. Emails nobody (thread_ids, owner, dry_run)\nlabel: Adds one label to many. A built-in one can start or drop AI replies (thread_ids, label, dry_run)"
           },
           "thread_ids": {
             "type": "array",
@@ -11793,14 +11792,6 @@
           "label": {
             "type": "string",
             "description": "Name from list_reply_labels."
-          },
-          "thread_id": {
-            "type": "string",
-            "description": "From read_inbox."
-          },
-          "message_id": {
-            "type": "string",
-            "description": "The misread reply, from read_conversation."
           }
         },
         "required": [
@@ -12208,13 +12199,13 @@
     },
     {
       "annotations": {
-        "destructiveHint": true,
+        "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": true,
+        "openWorldHint": false,
         "readOnlyHint": false,
         "title": "Manage meetings"
       },
-      "description": "Change, note or cancel a meeting a contact asked for in a reply. read_inbox_details lists meetings and open times. A change can lead to a reply that sends by itself.",
+      "description": "Change or note a meeting a contact asked for in a reply. cancel_meeting cancels one. read_inbox_details lists meetings and open times. A change can lead to a reply that sends by itself.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -12223,10 +12214,9 @@
             "enum": [
               "change",
               "mark_booked",
-              "answer_without_calendar",
-              "cancel"
+              "answer_without_calendar"
             ],
-            "description": "change: Changes offered times, the time to book or the invite address. Can spend credits (meeting_id*, offer_times, book_at, invite_email)\nmark_booked: Notes one a person booked. Stops their other messages. Can spend credits (meeting_id*, starts_at)\nanswer_without_calendar: The agent asks when suits them. Spends credits (meeting_id*)\ncancel: Cancels a booked meeting. The calendar tells the contact (meeting_id*)\n* required"
+            "description": "change: Changes offered times, the time to book or the invite address. Can spend credits (meeting_id*, offer_times, book_at, invite_email)\nmark_booked: Notes one a person booked. Stops their other messages. Can spend credits (meeting_id*, starts_at)\nanswer_without_calendar: The agent asks when suits them. Spends credits (meeting_id*)\n* required"
           },
           "meeting_id": {
             "type": "string",
@@ -12260,7 +12250,30 @@
     },
     {
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Cancel a meeting"
+      },
+      "description": "Cancel a booked meeting a contact asked for in a reply. The calendar tells the contact.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "meeting_id": {
+            "type": "string",
+            "description": "From read_inbox_details."
+          }
+        },
+        "required": [
+          "meeting_id"
+        ]
+      },
+      "name": "cancel_meeting"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -12762,9 +12775,54 @@
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
+        "title": "Allow contact again"
+      },
+      "description": "Take people or companies off Do not contact, so they can be emailed again. For a block made by mistake, or a reply the AI misread as a stop.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string",
+            "enum": [
+              "blocked",
+              "misread_reply"
+            ],
+            "description": "blocked: By entry. Some may restart in a sequence (entry_ids, dry_run)\nmisread_reply: The person whose reply was misread. Sends nothing (thread_id*, message_id*, dry_run)\n* required"
+          },
+          "entry_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "From read_sending_rules, not addresses."
+          },
+          "dry_run": {
+            "type": "boolean"
+          },
+          "thread_id": {
+            "type": "string",
+            "description": "From read_inbox."
+          },
+          "message_id": {
+            "type": "string",
+            "description": "The misread reply, from read_conversation."
+          }
+        },
+        "required": [
+          "what"
+        ]
+      },
+      "name": "allow_contact_again"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
         "title": "Change sending rules"
       },
-      "description": "Block people or companies from every sequence, unblock them, or limit how often a person or company is contacted, across the workspace. mark_do_not_contact takes an inbox conversation instead.",
+      "description": "Block people or companies from every sequence, or limit how often a person or company is contacted, across the workspace. allow_contact_again unblocks. mark_do_not_contact takes an inbox conversation instead.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -12772,10 +12830,9 @@
             "type": "string",
             "enum": [
               "cooldown",
-              "add_do_not_contact",
-              "remove_do_not_contact"
+              "add_do_not_contact"
             ],
-            "description": "cooldown: Sets or reads the days between contacts, and the Company limit (cooldown_days, turn_off, company_daily_limit, turn_off_company_limit, dismiss_suggestion)\nadd_do_not_contact: Blocks addresses or domains and stops them in live sequences (values, leave_live_sequences, dry_run)\nremove_do_not_contact: They can be emailed again. Some may restart in a sequence (entry_ids, dry_run)"
+            "description": "cooldown: Sets or reads the days between contacts, and the Company limit (cooldown_days, turn_off, company_daily_limit, turn_off_company_limit, dismiss_suggestion)\nadd_do_not_contact: Blocks addresses or domains and stops them in live sequences (values, leave_live_sequences, dry_run)"
           },
           "cooldown_days": {
             "type": "integer",
@@ -12809,13 +12866,6 @@
           },
           "dry_run": {
             "type": "boolean"
-          },
-          "entry_ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "From read_sending_rules, not addresses."
           }
         },
         "required": [

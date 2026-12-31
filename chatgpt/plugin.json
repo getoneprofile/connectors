@@ -110,7 +110,7 @@
         "commerce_description": "This plugin does not sell products or process payments. Some actions spend credits the workspace already holds in Oneprofile; the plugin cannot buy credits or change plans."
       },
       "publication": {
-        "release_notes": "New: the app now has every tool of the AI Assistant in Oneprofile. Alongside search, enrichment, sequences and replies, it can organize tables and sequences in folders, save views, read company accounts and org charts, manage saved agents and what they learn, snooze and assign conversations, and change senders, mailboxes and workspace settings. Related actions share one tool with a closed list of actions, reads are kept apart from changes, and anything that removes something has a tool of its own."
+        "release_notes": "New: the app now has every tool of the AI Assistant in Oneprofile. Alongside search, enrichment, sequences and replies, it can organize tables and sequences in folders, save views, read company accounts and org charts, manage saved agents and what they learn, snooze and assign conversations, and change senders, mailboxes and workspace settings. Related actions share one tool with a closed list of actions, reads are kept apart from changes, and deletions have tools of their own."
       }
     }
   }

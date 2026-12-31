@@ -113,7 +113,6 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `score_sequence_icp_fit` | Score a sequence's ICP fit |
 | `create_table` | Create a table |
 | `organize_tables` | Organize tables |
-| `rerun_table_rows` | Run rows again |
 | `restore_from_trash` | Restore from Trash |
 | `get_file_upload_link` | Get an upload link |
 | `add_table_column` | Add a column |
@@ -134,8 +133,9 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `read_message_previews` | Read message previews |
 | `rewrite_sequence_messages` | Rewrite typed messages |
 | `draft_reply` | Draft a reply |
+| `change_conversations` | Change conversations |
 | `save_inbox_setup` | Save labels and views |
-| `handle_privacy_request` | Handle privacy requests |
+| `manage_meetings` | Manage meetings |
 | `change_tasks` | Finish or redo tasks |
 
 ### Can send, remove or overwrite
@@ -159,6 +159,7 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `update_table` | Update a table |
 | `update_table_settings` | Change a table's settings |
 | `save_table_view` | Save or change view |
+| `rerun_table_rows` | Run rows again |
 | `copy_table_rows` | Copy or move rows to a table |
 | `delete_table_rows` | Delete rows |
 | `delete_tables` | Delete tables or folders |
@@ -203,13 +204,14 @@ The server acts as you, in the one Oneprofile workspace you pick when you sign i
 | `mark_conversations_done` | Mark conversations done, or take the mark off |
 | `mark_do_not_contact` | Add a contact to Do not contact |
 | `set_conversation_labels` | Set a conversation's labels |
-| `change_conversations` | Change conversations |
 | `change_waiting_reply` | Change a waiting reply |
-| `manage_meetings` | Manage meetings |
+| `cancel_meeting` | Cancel a meeting |
+| `handle_privacy_request` | Handle privacy requests |
 | `delete_inbox_items` | Delete inbox items |
 | `approve_tasks` | Approve tasks |
 | `reject_tasks` | Reject tasks |
 | `rewrite_task_message` | Rewrite a task's message |
+| `allow_contact_again` | Allow contact again |
 | `change_sending_rules` | Change sending rules |
 | `change_company_account` | Change an account |
 | `save_agent` | Create or change agents |
