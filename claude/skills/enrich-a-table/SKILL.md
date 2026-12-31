@@ -73,7 +73,7 @@ Report results in the user's terms: how many rows got an email, how many compani
 > | Company | Fit | Why |
 > | --- | --- | --- |
 > | Northwind Pay | Strong | Payments API, about 200 staff, hiring in RevOps |
-> | Ledgerly | Partial | Right size, but sells only to small businesses |
+> | Ledgerly | Possible | Right size, but sells only to small businesses |
 >
 > These look right to me. Running the other 290 rows comes to about [M] credits, up to [N]. Shall I run them?
 

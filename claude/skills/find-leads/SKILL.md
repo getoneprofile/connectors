@@ -59,7 +59,7 @@ When the user has accounts and asks who to contact there ("find the buyers at th
 
 1. `preview_buyers` with `companies` (or `companies_table_id` for a table) and `who` in the user's own words, best first. It starts a search and looks at one company, for free, up to 20 companies a day.
 2. `get_buyer_search` with the `search_id` and `wait_seconds` shows who fits there, each Strong or Possible, with the reason and the proof. Show it, and change `who` with `preview_buyers` and the same `search_id` until the user is happy.
-3. `find_buyers` with `dry_run: true` gives the price for every company. Each person added costs credits, and looking is not charged. Give that price and wait for a go-ahead.
+3. `find_buyers` with `dry_run: true` gives the price for every company. It charges for each company it adds people from and for each person added; looking is not charged. Give that price and wait for a go-ahead.
 4. `find_buyers` adds them to a table in the background. Follow it with `get_buyer_search` and its `run_id`.
 
 This path has its own price and saves its own table, so skip sections 4 and 5 below.

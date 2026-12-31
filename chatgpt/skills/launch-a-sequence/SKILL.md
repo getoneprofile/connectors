@@ -94,7 +94,7 @@ When the user says to stop asking about a step, `set_step_approval` with `dont_a
 > - Reaches 284 contacts. 16 are left out: 11 have no email, 5 are on your do-not-contact list
 > - Sends as Maya Chen (2 mailboxes)
 > - 3 emails: day 0, day 3, day 7, each written per contact
-> - First emails go out today from 9:00, in each sender's own timezone
+> - First emails go out today from 9:00, in each contact's own timezone
 > - Up to [N] credits, from the launch check
 > - Each message waits for your approval in Tasks before it sends
 >

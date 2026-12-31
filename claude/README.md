@@ -28,7 +28,7 @@ Turn a table into an email sequence, read the real messages before anything goes
 
 ## What's in the plugin
 
-- **The Oneprofile connector**, Oneprofile's remote MCP server at `https://api.getoneprofile.ai/mcp`. It gives Claude the everyday tools of the AI Assistant inside Oneprofile, acting as you, in the one workspace you pick when you sign in.
+- **The Oneprofile connector**, Oneprofile's remote MCP server at `https://api.getoneprofile.ai/mcp`. It gives Claude every tool of the AI Assistant inside Oneprofile, acting as you, in the one workspace you pick when you sign in.
 - **Seven skills** that tell Claude which step comes first, what is free and what costs credits, and what to confirm with you before anything is sent or removed.
 
 | Skill | Use it when you want to |
@@ -59,7 +59,7 @@ Searching, counting search matches and reading your workspace are free. Creating
 
 ## Safety and approvals
 
-Claude works as you, so what it changes counts as your change. Each Oneprofile tool does one job and says whether it only looks things up, changes your workspace, or can send to people outside it, remove or overwrite something. Your app can ask before each kind, so you can let Claude look things up freely and still approve every send. The skills also tell Claude to ask you before it launches a sequence, sends a reply or deletes anything. A message the AI writes for one person waits for your approval in Tasks, unless you set its step to send without asking.
+Claude works as you, so what it changes counts as your change. Each Oneprofile tool says whether it only looks things up, changes your workspace, or can send to people outside it, remove or overwrite something. Your app can ask before each kind, so you can let Claude look things up freely and still approve every send. The skills also tell Claude to ask you before it launches a sequence, sends a reply or deletes anything. A message the AI writes for one person waits for your approval in Tasks, unless you set its step to send without asking.
 
 ## Where contact data comes from
 

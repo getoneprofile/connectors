@@ -103,7 +103,7 @@ def microsoft_intro(text: str) -> str:
     return (
         text[:start]
         + "## Supported operations\n\nThe server acts as you, in the one Oneprofile workspace you pick when you sign in, "
-        "with the everyday tools of the AI Assistant inside Oneprofile. Each tool does one job and says whether it only "
+        "with every tool of the AI Assistant inside Oneprofile. Each tool says whether it only "
         "looks things up, changes the workspace, or can send, remove or overwrite something.\n\n"
         + microsoft_tools()
         + "\n\n"

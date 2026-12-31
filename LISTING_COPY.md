@@ -42,7 +42,7 @@ Replace `[App]` with Claude, ChatGPT or Copilot, and `[package]` with plugin or 
 > - Work through replies: summarize what came in, label conversations, and draft answers.
 > - Report how your outreach is doing, including replies, positive replies, bounces and credits left.
 >
-> How it works: [App] acts as you, in the one Oneprofile workspace you pick when you sign in, with the everyday tools of the AI Assistant inside Oneprofile. Each tool does one job and says whether it only looks things up, changes your workspace, or can send to people or remove something, so you can approve each one on its own. Actions that spend your workspace's Oneprofile credits say the price they ran at, and Oneprofile asks [App] to tell you the price and wait for your go-ahead before spending.
+> How it works: [App] acts as you, in the one Oneprofile workspace you pick when you sign in, with every tool of the AI Assistant inside Oneprofile. Each tool says whether it only looks things up, changes your workspace, or can send to people or remove something, so you can approve each one on its own. Actions that spend your workspace's Oneprofile credits say the price they ran at, and Oneprofile asks [App] to tell you the price and wait for your go-ahead before spending.
 >
 > Requirements: You need a Oneprofile account. A read-only connection can look things up; making changes spends your workspace's credits, and every new workspace starts with the free plan's 200 a month. Email sends from a connected Google Workspace or Microsoft 365 (Outlook) mailbox, and LinkedIn steps run in your browser through the Oneprofile extension.
 
@@ -100,7 +100,7 @@ Features (`description.features`):
 
 Connector description (`agentConnectors[0].description`):
 
-> Oneprofile's MCP server: lead search, enrichment and AI research, tables, email and LinkedIn sequences, the reply inbox and outreach reporting, acting as the signed-in person in the one Oneprofile workspace they pick. Each tool does one job and says whether it only reads, changes the workspace, or can send or remove something.
+> Oneprofile's MCP server: lead search, enrichment and AI research, tables, email and LinkedIn sequences, the reply inbox and outreach reporting, acting as the signed-in person in the one Oneprofile workspace they pick. Each tool says whether it only reads, changes the workspace, or can send or remove something.
 
 `microsoft/mcptools.json` is the server's `tools/list` answer for a read and write connection. Refresh it whenever the server's tools change.
 
@@ -133,7 +133,7 @@ sales, prospecting, lead-generation, enrichment, outreach, cold-email, crm, go-t
 
 ## Writing rules
 
-- Say "each tool does one job", never "doors", "runner tools" or "any tool by name".
+- Say "each tool says what it can change", never "doors", "runner tools" or "any tool by name".
 - Say "changes where a payout goes", not "moves money".
 - No em dashes, en dashes or spaced hyphens used as dashes.
 - Don't promise that nothing happens without confirmation. Say each kind of tool can be approved on its own, and that the skills ask before launching, sending or deleting.
